@@ -1,0 +1,19 @@
+{
+  "name": "layout-engine",
+  "version": "2.0.0",
+  "description": "Layout Engine API — floor plan generator with auth and design storage",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.3.1",
+    "helmet": "^8.1.0"
+  }
+}

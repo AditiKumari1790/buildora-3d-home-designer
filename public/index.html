@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Layout Engine v3.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:       #0f0f0d;
+  --ink2:      #4a4843;
+  --ink3:      #8a8880;
+  --paper:     #f7f5f0;
+  --paper2:    #eeeae2;
+  --paper3:    #e4e0d6;
+  --line:      rgba(15,15,13,0.12);
+  --line2:     rgba(15,15,13,0.06);
+  --accent:    #c84b1e;
+  --green:     #1a6b3a;
+  --amber:     #b87416;
+  --r:         6px;
+  --canvas-bg: #ffffff;
+}
+[data-theme="dark"] {
+  --ink:       #e8e4dc;
+  --ink2:      #a8a49c;
+  --ink3:      #5e5c58;
+  --paper:     #141412;
+  --paper2:    #1e1c1a;
+  --paper3:    #252320;
+  --line:      rgba(232,228,220,0.10);
+  --line2:     rgba(232,228,220,0.05);
+  --accent:    #e8622a;
+  --green:     #5ab87a;
+  --amber:     #d4a04a;
+  --canvas-bg: #1a1816;
+}
+
+html { font-size: 15px; }
+body {
+  font-family: 'Geist', sans-serif;
+  font-weight: 400;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background 0.2s, color 0.2s;
+}
+
+/* ═══════════════════════════════
+   PAGE SYSTEM
+═══════════════════════════════ */
+.page { display: none; }
+.page.active { display: block; }
+#page-landing.active  { display: flex; flex-direction: column; min-height: 100vh; }
+#page-auth.active     { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: var(--paper); }
+#page-dashboard.active{ display: flex; flex-direction: column; min-height: 100vh; }
+#page-editor.active   { display: grid; grid-template-columns: 340px 1fr; grid-template-rows: 56px 1fr; height: 100vh; overflow: hidden; }
+
+/* ═══════════════════════════════
+   LANDING
+═══════════════════════════════ */
+#page-landing { background: #180505; color: #fff; }
+
+.land-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 52px; border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.land-brand {
+  font-family: 'Playfair Display', serif; font-size: 1.2rem;
+  letter-spacing: -0.01em; color: #fff; display: flex; align-items: baseline; gap: 8px;
+}
+.land-brand .ver {
+  font-family: 'Geist Mono', monospace; font-size: 0.65rem;
+  color: rgba(255,255,255,0.3); border: 1px solid rgba(255,255,255,0.12);
+  padding: 2px 6px; border-radius: 3px;
+}
+.land-links { display: flex; gap: 32px; align-items: center; list-style: none; }
+.land-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.88rem; cursor: pointer; transition: color 0.15s; }
+.land-links a:hover, .land-links .cta { color: #fff; font-weight: 500; }
+
+.land-hero {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 80px 40px 60px; position: relative; overflow: hidden;
+}
+.land-hero::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),
+                    linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);
+  background-size: 72px 72px; pointer-events: none;
+}
+.land-hero::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 40%,rgba(200,75,30,0.28) 0%,transparent 70%);
+  pointer-events: none;
+}
+.land-eyebrow {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(255,255,255,0.3); margin-bottom: 28px; position: relative; z-index: 1;
+}
+.land-eyebrow::before,.land-eyebrow::after{ content:''; width:40px; height:1px; background:rgba(255,255,255,0.15); }
+.land-h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px,7vw,84px); font-weight: 400; line-height: 1.0;
+  letter-spacing: -1px; position: relative; z-index: 1; margin-bottom: 18px;
+}
+.land-h1 em { display: block; font-style: italic; color: #e8a090; }
+.land-sub {
+  font-size: 0.95rem; color: rgba(255,255,255,0.45); max-width: 400px;
+  margin: 0 auto 44px; line-height: 1.7; font-weight: 300; position: relative; z-index: 1;
+}
+.land-btns { display: flex; gap: 12px; justify-content: center; position: relative; z-index: 1; }
+.btn-land-primary {
+  background: var(--accent); color: #fff; border: none; padding: 14px 28px;
+  font-size: 0.88rem; font-family: 'Geist', sans-serif; font-weight: 500;
+  cursor: pointer; border-radius: var(--r); transition: opacity 0.15s;
+}
+.btn-land-primary:hover { opacity: 0.88; }
+.btn-land-outline {
+  background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.2);
+  padding: 14px 28px; font-size: 0.88rem; font-family: 'Geist', sans-serif;
+  cursor: pointer; border-radius: var(--r); transition: border-color 0.15s;
+}
+.btn-land-outline:hover { border-color: rgba(255,255,255,0.45); }
+
+.land-features { display: grid; grid-template-columns: repeat(4,1fr); border-top: 1px solid rgba(255,255,255,0.05); }
+.land-feat { padding: 32px 28px; border-right: 1px solid rgba(255,255,255,0.05); }
+.land-feat:last-child { border-right: none; }
+.land-feat-icon { font-size: 18px; margin-bottom: 14px; opacity: 0.45; }
+.land-feat-title { font-size: 0.88rem; font-weight: 500; margin-bottom: 8px; }
+.land-feat-desc { font-size: 0.78rem; color: rgba(255,255,255,0.32); line-height: 1.65; }
+.land-stats { display: grid; grid-template-columns: repeat(4,1fr); border-top: 1px solid rgba(255,255,255,0.05); padding: 40px 0; }
+.land-stat { text-align: center; border-right: 1px solid rgba(255,255,255,0.05); }
+.land-stat:last-child { border-right: none; }
+.land-stat-num { font-family: 'Playfair Display', serif; font-size: 2.6rem; font-weight: 400; display: block; margin-bottom: 6px; }
+.land-stat-lbl { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.25); }
+
+/* ═══════════════════════════════
+   AUTH
+═══════════════════════════════ */
+.auth-card { width: 100%; max-width: 380px; padding: 20px; }
+.auth-tabs { display: flex; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+.auth-tab {
+  padding: 8px 0; margin-right: 20px; font-family: 'Geist', sans-serif;
+  font-size: 0.88rem; font-weight: 400; color: var(--ink3); background: none; border: none;
+  border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; transition: all 0.15s;
+}
+.auth-tab.active { color: var(--ink); font-weight: 500; border-bottom-color: var(--accent); }
+.auth-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 400; margin-bottom: 4px; }
+.auth-sub { font-size: 0.8rem; color: var(--ink3); margin-bottom: 22px; }
+.auth-err { background: rgba(200,75,30,0.07); border: 1px solid rgba(200,75,30,0.2); border-radius: var(--r); padding: 9px 13px; font-size: 0.8rem; color: var(--accent); margin-bottom: 14px; display: none; }
+.auth-err.show { display: block; }
+.auth-field { margin-bottom: 14px; }
+.auth-field label { display: block; font-size: 0.78rem; font-weight: 500; color: var(--ink2); margin-bottom: 5px; }
+.auth-input {
+  width: 100%; height: 40px; padding: 0 12px; border: 1px solid var(--line);
+  border-radius: var(--r); background: var(--paper2); color: var(--ink);
+  font-family: 'Geist', sans-serif; font-size: 0.88rem; outline: none; transition: border-color 0.15s;
+}
+.auth-input:focus { border-color: var(--accent); background: var(--paper); }
+.auth-btn {
+  width: 100%; height: 42px; background: var(--accent); color: #fff; border: none;
+  border-radius: var(--r); font-family: 'Geist', sans-serif; font-size: 0.9rem;
+  font-weight: 500; cursor: pointer; transition: opacity 0.15s; margin-top: 4px;
+}
+.auth-btn:hover { opacity: 0.88; }
+.auth-divider { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: var(--ink3); font-size: 0.78rem; }
+.auth-divider::before,.auth-divider::after { content:''; flex: 1; height: 1px; background: var(--line); }
+.google-btn {
+  width: 100%; height: 40px; background: var(--paper2); border: 1px solid var(--line);
+  border-radius: var(--r); font-family: 'Geist', sans-serif; font-size: 0.85rem;
+  color: var(--ink2); cursor: pointer; transition: background 0.15s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.google-btn:hover { background: var(--paper3); }
+.auth-footer { text-align: center; margin-top: 16px; font-size: 0.78rem; color: var(--ink3); }
+.auth-footer a { color: var(--accent); font-weight: 500; cursor: pointer; }
+
+/* ═══════════════════════════════
+   SHARED: ACCOUNT MENU
+═══════════════════════════════ */
+.account-wrap { position: relative; }
+.account-btn {
+  width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--paper3); cursor: pointer; display: flex; align-items: center;
+  justify-content: center; font-family: 'Geist', sans-serif; font-size: 0.75rem;
+  font-weight: 500; color: var(--ink2); transition: background 0.15s; padding: 0;
+}
+.account-btn:hover { background: var(--paper2); color: var(--ink); }
+.account-menu {
+  position: absolute; top: calc(100% + 8px); right: 0; width: 220px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12); overflow: hidden; display: none; z-index: 500;
+}
+.account-menu.open { display: block; }
+.account-menu-header { padding: 14px 16px 10px; border-bottom: 1px solid var(--line2); }
+.account-name { font-weight: 500; font-size: 0.88rem; color: var(--ink); }
+.account-email { font-family: 'Geist Mono', monospace; font-size: 0.68rem; color: var(--ink3); margin-top: 2px; }
+.account-menu-section { padding: 8px 0; border-bottom: 1px solid var(--line2); }
+.account-menu-section:last-child { border-bottom: none; }
+.menu-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; font-size: 0.83rem; color: var(--ink2); cursor: pointer; transition: background 0.1s,color 0.1s; user-select: none; }
+.menu-item:hover { background: var(--paper2); color: var(--ink); }
+.menu-item-label { display: flex; align-items: center; gap: 10px; }
+.menu-icon { font-size: 14px; width: 16px; text-align: center; opacity: 0.7; }
+.menu-item.danger { color: var(--accent); }
+.menu-item.danger:hover { background: rgba(200,75,30,0.06); }
+.theme-toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; cursor: pointer; transition: background 0.1s; user-select: none; }
+.theme-toggle-row:hover { background: var(--paper2); }
+.theme-toggle-left { display: flex; align-items: center; gap: 10px; font-size: 0.83rem; color: var(--ink2); }
+.theme-toggle-row:hover .theme-toggle-left { color: var(--ink); }
+.toggle-track { width: 34px; height: 19px; background: var(--paper3); border: 1px solid var(--line); border-radius: 10px; position: relative; transition: background 0.2s; flex-shrink: 0; }
+.toggle-track.on { background: var(--ink); border-color: var(--ink); }
+.toggle-thumb { position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: var(--ink3); transition: transform 0.2s,background 0.2s; }
+.toggle-track.on .toggle-thumb { transform: translateX(15px); background: var(--paper); }
+
+/* ═══════════════════════════════
+   DASHBOARD
+═══════════════════════════════ */
+.dash-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 28px; height: 56px; border-bottom: 1px solid var(--line);
+  background: var(--paper); position: sticky; top: 0; z-index: 50; transition: background 0.2s;
+}
+.dash-brand { font-family: 'Playfair Display', serif; font-size: 1.2rem; letter-spacing: -0.01em; cursor: pointer; }
+.dash-nav-tabs {
+  display: flex; gap: 2px; background: var(--paper2); border-radius: var(--r); padding: 3px;
+  position: absolute; left: 50%; transform: translateX(-50%);
+}
+.dash-tab {
+  padding: 5px 18px; border-radius: 4px; border: none; background: none;
+  font-family: 'Geist', sans-serif; font-size: 0.82rem; font-weight: 400;
+  color: var(--ink3); cursor: pointer; transition: all 0.12s;
+}
+.dash-tab.active { background: var(--paper); color: var(--ink); font-weight: 500; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.dash-topbar-right { display: flex; align-items: center; gap: 8px; }
+
+.dash-content { padding: 36px 40px; max-width: 1200px; }
+.dash-greeting { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 400; margin-bottom: 4px; }
+.dash-greeting em { font-style: italic; color: var(--accent); }
+.dash-greeting-sub { font-size: 0.82rem; color: var(--ink3); margin-bottom: 28px; }
+
+.dash-stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 36px; }
+.dash-stat-card { background: var(--paper2); border: 1px solid var(--line); border-bottom: 2px solid var(--line); border-radius: var(--r); padding: 18px 20px; transition: border-bottom-color 0.2s; }
+.dash-stat-card:hover { border-bottom-color: var(--accent); }
+.dash-stat-label { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3); margin-bottom: 8px; font-weight: 500; }
+.dash-stat-value { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 400; line-height: 1; margin-bottom: 4px; }
+.dash-stat-note { font-size: 0.75rem; color: var(--ink3); }
+
+.dash-section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.dash-section-title { font-size: 1rem; font-weight: 500; }
+.btn-new-design { background: var(--ink); color: var(--paper); border: none; padding: 8px 16px; border-radius: var(--r); font-family: 'Geist', sans-serif; font-size: 0.8rem; font-weight: 500; cursor: pointer; transition: opacity 0.15s; }
+.btn-new-design:hover { opacity: 0.85; }
+
+.designs-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+.design-card { background: var(--paper2); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; transition: box-shadow 0.2s; }
+.design-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+.design-card-thumb { height: 130px; background: var(--paper3); position: relative; overflow: hidden; }
+.design-badge { position: absolute; top: 8px; right: 8px; background: var(--ink); color: var(--paper); font-size: 0.68rem; font-weight: 500; padding: 3px 8px; border-radius: 3px; letter-spacing: 0.04em; }
+.design-card-body { padding: 12px 14px; }
+.design-card-name { font-size: 0.88rem; font-weight: 500; margin-bottom: 5px; }
+.design-card-meta { display: flex; gap: 12px; font-size: 0.75rem; color: var(--ink3); }
+.design-card-score { color: var(--accent); font-weight: 600; }
+.design-card-actions { display: flex; gap: 6px; padding: 10px 14px; border-top: 1px solid var(--line); }
+.btn-card { flex: 1; padding: 7px 0; border-radius: 4px; font-size: 0.75rem; font-family: 'Geist', sans-serif; font-weight: 500; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--ink2); transition: all 0.12s; }
+.btn-card:hover { background: var(--paper3); }
+.btn-card.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-card.primary:hover { opacity: 0.88; }
+.design-card-new { border: 2px dashed var(--line); border-radius: var(--r); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 220px; cursor: pointer; color: var(--ink3); font-size: 0.82rem; gap: 8px; transition: all 0.2s; background: transparent; }
+.design-card-new:hover { border-color: var(--accent); color: var(--accent); }
+.design-card-new .plus { font-size: 1.8rem; font-weight: 200; line-height: 1; }
+
+/* My Designs */
+.md-stats-row { display: grid; grid-template-columns: repeat(4,1fr); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; margin-bottom: 24px; }
+.md-stat { padding: 16px 20px; border-right: 1px solid var(--line); }
+.md-stat:last-child { border-right: none; }
+.md-stat-value { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 400; margin-bottom: 3px; }
+.md-stat-label { font-size: 0.7rem; color: var(--ink3); text-transform: uppercase; letter-spacing: 0.08em; }
+.filter-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.filter-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { padding: 5px 14px; border-radius: 20px; font-size: 0.78rem; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--ink2); font-family: 'Geist', sans-serif; transition: all 0.12s; }
+.chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.chip:hover:not(.active) { background: var(--paper3); }
+.search-input { padding: 7px 12px; background: var(--paper2); border: 1px solid var(--line); border-radius: var(--r); font-family: 'Geist', sans-serif; font-size: 0.82rem; color: var(--ink); outline: none; width: 180px; transition: border-color 0.15s; }
+.search-input:focus { border-color: var(--accent); }
+.search-input::placeholder { color: var(--ink3); }
+
+/* ═══════════════════════════════
+   EDITOR
+═══════════════════════════════ */
+#page-editor .topbar {
+  grid-column: 1/-1; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 28px; border-bottom: 1px solid var(--line);
+  background: var(--paper); position: relative; z-index: 10; transition: background 0.2s;
+}
+#page-editor .topbar-brand { display: flex; align-items: baseline; gap: 10px; cursor: pointer; }
+#page-editor .topbar-brand .wordmark { font-family: 'Playfair Display', serif; font-size: 1.25rem; letter-spacing: -0.01em; color: var(--ink); }
+#page-editor .topbar-brand .version { font-family: 'Geist Mono', monospace; font-size: 0.7rem; color: var(--ink3); letter-spacing: 0.05em; }
+#page-editor .topbar-actions { display: flex; align-items: center; gap: 8px; }
+#page-editor .topbar-actions button { font-family: 'Geist', sans-serif; font-size: 0.8rem; font-weight: 500; padding: 6px 14px; border-radius: var(--r); border: 1px solid var(--line); background: transparent; color: var(--ink2); cursor: pointer; transition: background 0.15s,color 0.15s; }
+#page-editor .topbar-actions button:hover { background: var(--paper2); color: var(--ink); }
+#page-editor .topbar-actions .btn-primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+#page-editor .topbar-actions .btn-primary:hover { opacity: 0.88; }
+
+.sidebar { border-right: 1px solid var(--line); background: var(--paper); overflow-y: auto; display: flex; flex-direction: column; transition: background 0.2s; }
+.sidebar-section { padding: 20px; border-bottom: 1px solid var(--line2); }
+.section-label { font-family: 'Geist Mono', monospace; font-size: 0.68rem; letter-spacing: 0.1em; color: var(--ink3); text-transform: uppercase; margin-bottom: 12px; }
+.field { margin-bottom: 12px; }
+.field label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--ink2); margin-bottom: 5px; }
+.field input[type="number"] { width: 100%; height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--paper2); color: var(--ink); font-family: 'Geist', sans-serif; font-size: 0.85rem; outline: none; transition: border-color 0.15s; appearance: none; }
+.field input[type="number"]:focus { border-color: var(--ink); background: var(--paper); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.open-sides-wrap { display: flex; gap: 12px; align-items: center; margin-top: 4px; }
+.compass-svg { flex-shrink: 0; }
+.open-sides-grid { display: grid; grid-template-columns: repeat(3,1fr); grid-template-rows: repeat(3,30px); gap: 3px; flex: 1; }
+.side-btn { border: 1px solid var(--line); background: var(--paper2); border-radius: 4px; font-family: 'Geist Mono', monospace; font-size: 0.65rem; letter-spacing: 0.05em; color: var(--ink3); cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; text-transform: uppercase; }
+.side-btn.center-plot { background: var(--paper3); color: var(--ink2); font-family: 'Playfair Display', serif; font-size: 0.72rem; font-style: italic; letter-spacing: 0; cursor: default; }
+.side-btn.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.side-btn:not(.center-plot):hover:not(.active) { background: var(--paper3); color: var(--ink); }
+
+/* Room counters */
+.room-rows { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }
+.room-row { display: flex; align-items: center; justify-content: space-between; padding: 3px 0; }
+.room-row-label { font-size: 0.78rem; color: var(--ink2); font-weight: 400; text-transform: capitalize; }
+.room-counter { display: flex; align-items: center; gap: 0; }
+.rc-btn {
+  width: 22px; height: 22px; border: 1px solid var(--line); background: var(--paper2);
+  color: var(--ink2); font-size: 14px; line-height: 1; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.12s; font-weight: 300;
+}
+.rc-btn:first-child { border-radius: 4px 0 0 4px; }
+.rc-btn:last-child  { border-radius: 0 4px 4px 0; }
+.rc-btn:hover { background: var(--paper3); color: var(--ink); }
+.rc-val {
+  min-width: 28px; height: 22px; line-height: 22px; text-align: center;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  font-family: 'Geist Mono', monospace; font-size: 0.78rem; color: var(--ink);
+  background: var(--paper); user-select: none;
+}
+.stair-toggle { display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; margin-top: 4px; }
+.stair-btn { height: 32px; border: 1px solid var(--line); background: var(--paper2); border-radius: var(--r); font-family: 'Geist Mono', monospace; font-size: 0.68rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink3); cursor: pointer; transition: all 0.15s; }
+.stair-btn.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.stair-btn:not(.active):hover { background: var(--paper3); color: var(--ink); }
+.floor-list { display: flex; flex-direction: column; gap: 8px; }
+.floor-card { border: 1px solid var(--line); border-radius: var(--r); background: var(--paper2); overflow: hidden; }
+.floor-card-header { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--paper3); border-bottom: 1px solid var(--line); }
+.floor-card-title { font-family: 'Geist Mono', monospace; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
+.floor-card-remove { width: 18px; height: 18px; border: none; background: none; color: var(--ink3); font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; border-radius: 3px; transition: all 0.12s; line-height: 1; }
+.floor-card-remove:hover { background: var(--accent); color: #fff; }
+.floor-card-body { padding: 10px 12px; }
+.room-toggles { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.room-toggle { border: 1px solid var(--line); background: var(--paper); border-radius: 4px; padding: 3px 9px; font-size: 0.72rem; font-weight: 500; color: var(--ink2); cursor: pointer; transition: all 0.12s; user-select: none; }
+.room-toggle.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.room-toggle:not(.active):hover { background: var(--paper3); }
+.bed-count { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.bed-count label { font-size: 0.75rem; color: var(--ink2); font-weight: 500; }
+.bed-count input[type="number"] { width: 60px; height: 28px; padding: 0 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); font-family: 'Geist Mono', monospace; font-size: 0.8rem; color: var(--ink); outline: none; }
+.add-floor-btn { width: 100%; height: 34px; border: 1px dashed var(--line); border-radius: var(--r); background: transparent; color: var(--ink3); font-family: 'Geist', sans-serif; font-size: 0.8rem; cursor: pointer; transition: all 0.15s; margin-top: 8px; }
+.add-floor-btn:hover { border-color: var(--ink); color: var(--ink); background: var(--paper2); }
+.run-btn { width: 100%; height: 40px; background: var(--accent); border: none; border-radius: var(--r); color: #fff; font-family: 'Geist', sans-serif; font-weight: 500; font-size: 0.9rem; cursor: pointer; transition: opacity 0.15s; margin-top: 16px; }
+.run-btn:hover { opacity: 0.88; }
+
+.canvas { overflow-y: auto; background: var(--paper); display: flex; flex-direction: column; transition: background 0.2s; }
+.empty-state { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--ink3); gap: 12px; padding: 40px; }
+.empty-glyph { font-family: 'Playfair Display', serif; font-size: 5rem; font-style: italic; color: var(--paper3); line-height: 1; }
+.empty-state p { font-size: 0.85rem; text-align: center; max-width: 240px; }
+.results-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; border-bottom: 1px solid var(--line); background: var(--paper); position: sticky; top: 0; z-index: 5; transition: background 0.2s; }
+.results-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-style: italic; color: var(--ink2); }
+.mode-tabs { display: flex; gap: 2px; background: var(--paper2); border-radius: var(--r); padding: 3px; }
+.mode-tab { padding: 4px 14px; border-radius: 4px; border: none; background: none; font-family: 'Geist', sans-serif; font-size: 0.78rem; font-weight: 500; color: var(--ink3); cursor: pointer; transition: all 0.12s; }
+.mode-tab.active { background: var(--paper); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.results-body { padding: 20px 24px; }
+.layouts-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 24px; }
+.layout-option { border: 1px solid var(--line); border-radius: var(--r); background: var(--paper2); overflow: hidden; cursor: pointer; transition: border-color 0.15s,box-shadow 0.15s; }
+.layout-option:hover { border-color: var(--ink2); }
+.layout-option.selected { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(200,75,30,0.15); }
+.layout-option-header { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--paper3); }
+.layout-rank { font-family: 'Geist Mono', monospace; font-size: 0.7rem; color: var(--ink3); letter-spacing: 0.05em; }
+.layout-score { font-family: 'Geist Mono', monospace; font-size: 0.8rem; font-weight: 500; }
+.score-high { color: var(--green); } .score-mid { color: var(--amber); } .score-low { color: var(--accent); }
+.layout-preview { padding: 10px; min-height: 90px; display: flex; align-items: center; justify-content: center; }
+.floor-plans { display: flex; flex-direction: column; gap: 24px; }
+.floor-plan-label { font-family: 'Geist Mono', monospace; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); margin-bottom: 8px; }
+.floor-plan-wrap { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--canvas-bg); }
+canvas.floorplan { display: block; width: 100%; }
+.stats-bar { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 20px; }
+.stat-card { background: var(--paper2); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 14px; }
+.stat-label { font-size: 0.72rem; color: var(--ink3); font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; }
+.stat-value { font-family: 'Geist Mono', monospace; font-size: 1.1rem; color: var(--ink); margin-top: 2px; font-weight: 500; }
+.score-section-title { font-family: 'Geist Mono', monospace; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); margin-bottom: 10px; margin-top: 20px; }
+.config-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 16px; }
+.config-tag { padding: 3px 9px; border-radius: 4px; background: var(--paper3); border: 1px solid var(--line); font-family: 'Geist Mono', monospace; font-size: 0.68rem; color: var(--ink2); letter-spacing: 0.04em; }
+.config-tag.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.room-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding: 10px 14px; border-top: 1px solid var(--line); background: var(--paper2); }
+.legend-item { display: flex; align-items: center; gap: 5px; font-size: 0.72rem; color: var(--ink2); }
+.legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+.error-toast { background: var(--paper2); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--r); padding: 12px 16px; margin: 16px 24px; font-size: 0.82rem; color: var(--ink2); display: none; }
+.error-toast.show { display: block; }
+.json-viewer { margin-top: 20px; }
+.json-header { display: flex; align-items: center; justify-content: space-between; cursor: pointer; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--paper2); user-select: none; }
+.json-header-label { font-family: 'Geist Mono', monospace; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3); }
+.json-body { display: none; border: 1px solid var(--line); border-top: none; border-radius: 0 0 var(--r) var(--r); background: var(--paper2); overflow: auto; max-height: 340px; }
+.json-body.open { display: block; }
+.json-body pre { font-family: 'Geist Mono', monospace; font-size: 0.72rem; line-height: 1.6; color: var(--ink2); padding: 14px; white-space: pre; }
+
+/* Loading */
+.loading-overlay { position: fixed; inset: 0; background: rgba(15,15,13,0.5); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 1000; gap: 16px; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.loading-overlay.show { opacity: 1; pointer-events: all; }
+.loading-text { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-style: italic; color: #f7f5f0; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner { width: 28px; height: 28px; border: 2px solid rgba(255,255,255,0.2); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.7s linear infinite; }
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--paper3); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <div class="loading-text" id="loadingText">Loading…</div>
+</div>
+
+<!-- ══════════════════════════════════
+     LANDING
+══════════════════════════════════ -->
+<div id="page-landing" class="page active">
+  <nav class="land-nav">
+    <div class="land-brand">Layout Engine <span class="ver">v3.0</span></div>
+    <ul class="land-links">
+      <li><a>Features</a></li>
+      <li><a>Pricing</a></li>
+      <li><a>Docs</a></li>
+      <li><a class="cta" onclick="showPage('auth')">Sign in →</a></li>
+    </ul>
+  </nav>
+  <div class="land-hero">
+    <div class="land-eyebrow">Intelligent Floor Plan Design</div>
+    <h1 class="land-h1">Design every <em>floor, precisely.</em></h1>
+    <p class="land-sub">Generate optimised multi-floor residential layouts from your plot dimensions and preferences in seconds.</p>
+    <div class="land-btns">
+      <button class="btn-land-primary" onclick="showPage('auth')">Start designing free</button>
+      <button class="btn-land-outline">Watch demo ▶</button>
+    </div>
+  </div>
+  <div class="land-features">
+    <div class="land-feat"><div class="land-feat-icon">⌂</div><div class="land-feat-title">Multi-floor layouts</div><div class="land-feat-desc">Ground to third floor, each optimised for your room requirements.</div></div>
+    <div class="land-feat"><div class="land-feat-icon">◈</div><div class="land-feat-title">Plot-aware engine</div><div class="land-feat-desc">Open sides, compass and stair placement shape every result.</div></div>
+    <div class="land-feat"><div class="land-feat-icon">↑</div><div class="land-feat-title">Smart placement</div><div class="land-feat-desc">Rooms intelligently placed for light, flow and space efficiency.</div></div>
+    <div class="land-feat"><div class="land-feat-icon">☰</div><div class="land-feat-title">Saved designs</div><div class="land-feat-desc">Save, revisit and share all your floor plans from your dashboard.</div></div>
+  </div>
+  <div class="land-stats">
+    <div class="land-stat"><span class="land-stat-num">12k+</span><div class="land-stat-lbl">Layouts Generated</div></div>
+    <div class="land-stat"><span class="land-stat-num">4+</span><div class="land-stat-lbl">Floor Types</div></div>
+    <div class="land-stat"><span class="land-stat-num">98%</span><div class="land-stat-lbl">Satisfaction Rate</div></div>
+    <div class="land-stat"><span class="land-stat-num">&lt;5s</span><div class="land-stat-lbl">Generation Time</div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     AUTH
+══════════════════════════════════ -->
+<div id="page-auth" class="page">
+  <div class="auth-card">
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="atab-signin"   onclick="switchAuthTab('signin')">Sign in</button>
+      <button class="auth-tab"        id="atab-register" onclick="switchAuthTab('register')">Create account</button>
+    </div>
+    <!-- Sign in -->
+    <div id="aform-signin">
+      <div class="auth-title">Welcome back</div>
+      <div class="auth-sub">Sign in to your workspace.</div>
+      <div class="auth-err" id="signin-err"></div>
+      <div class="auth-field"><label>Email address</label><input class="auth-input" id="li-email" type="email" value="demo@layout.ai"></div>
+      <div class="auth-field"><label>Password</label><input class="auth-input" id="li-pass" type="password" value="password"></div>
+      <button class="auth-btn" onclick="doLogin()">Sign in →</button>
+      <div class="auth-divider">or</div>
+      <button class="google-btn">
+        <svg width="16" height="16" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z"/></svg>
+        Continue with Google
+      </button>
+      <div class="auth-footer">No account? <a onclick="switchAuthTab('register')">Sign up free</a></div>
+    </div>
+    <!-- Register -->
+    <div id="aform-register" style="display:none">
+      <div class="auth-title">Create account</div>
+      <div class="auth-sub">Start designing for free.</div>
+      <div class="auth-err" id="reg-err"></div>
+      <div class="auth-field"><label>Full name</label><input class="auth-input" id="reg-name" type="text" placeholder="Arjun Sharma"></div>
+      <div class="auth-field"><label>Email address</label><input class="auth-input" id="reg-email" type="email" placeholder="you@email.com"></div>
+      <div class="auth-field"><label>Password</label><input class="auth-input" id="reg-pass" type="password" placeholder="min 6 characters"></div>
+      <button class="auth-btn" onclick="doRegister()">Create account →</button>
+      <div class="auth-footer">Already have an account? <a onclick="switchAuthTab('signin')">Sign in</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     DASHBOARD
+══════════════════════════════════ -->
+<div id="page-dashboard" class="page">
+  <header class="dash-topbar">
+    <div class="dash-brand" onclick="showPage('landing')">Layout Engine</div>
+    <div class="dash-nav-tabs">
+      <button class="dash-tab active" id="dtab-home"      onclick="switchDashTab('home')">Home</button>
+      <button class="dash-tab"        id="dtab-mydesigns" onclick="switchDashTab('mydesigns')">My Designs</button>
+      <button class="dash-tab"                            onclick="showPage('editor')">New Layout</button>
+    </div>
+    <div class="dash-topbar-right">
+      <div class="account-wrap">
+        <button class="account-btn" id="accountBtn" onclick="toggleAccountMenu()">A</button>
+        <div class="account-menu" id="accountMenu">
+          <div class="account-menu-header">
+            <div class="account-name"  id="acct-name">—</div>
+            <div class="account-email" id="acct-email">—</div>
+          </div>
+          <div class="account-menu-section">
+            <div class="theme-toggle-row" onclick="toggleTheme()">
+              <div class="theme-toggle-left"><span class="menu-icon">◑</span> Dark mode</div>
+              <div class="toggle-track" id="themeTrack"><div class="toggle-thumb" id="themeThumb"></div></div>
+            </div>
+          </div>
+          <div class="account-menu-section">
+            <div class="menu-item" onclick="closeAccountMenu()"><div class="menu-item-label"><span class="menu-icon">⚙</span> Settings</div></div>
+            <div class="menu-item" onclick="closeAccountMenu()"><div class="menu-item-label"><span class="menu-icon">?</span> Documentation</div></div>
+          </div>
+          <div class="account-menu-section">
+            <div class="menu-item danger" onclick="doSignOut()"><div class="menu-item-label"><span class="menu-icon">→</span> Sign out</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Home tab -->
+  <div id="dash-home" style="overflow-y:auto;">
+    <div class="dash-content">
+      <div class="dash-greeting">Good morning, <em id="dash-firstname">there</em> 👋</div>
+      <div class="dash-greeting-sub">Here's an overview of your design activity.</div>
+      <div class="dash-stats-row">
+        <div class="dash-stat-card"><div class="dash-stat-label">Saved Designs</div><div class="dash-stat-value" id="ds-count">—</div><div class="dash-stat-note">all time</div></div>
+        <div class="dash-stat-card"><div class="dash-stat-label">Best Score</div><div class="dash-stat-value" id="ds-best">—</div><div class="dash-stat-note">out of 200</div></div>
+        <div class="dash-stat-card"><div class="dash-stat-label">Avg Score</div><div class="dash-stat-value" id="ds-avg">—</div><div class="dash-stat-note">across designs</div></div>
+        <div class="dash-stat-card"><div class="dash-stat-label">Layouts Run</div><div class="dash-stat-value" id="ds-runs">0</div><div class="dash-stat-note">this session</div></div>
+      </div>
+      <div class="dash-section-header">
+        <div class="dash-section-title">Recent designs</div>
+        <button class="btn-new-design" onclick="showPage('editor')">+ New design</button>
+      </div>
+      <div class="designs-grid" id="home-designs-grid">
+        <p style="color:var(--ink3);font-size:0.85rem;padding:10px 0;">Loading designs…</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Designs tab -->
+  <div id="dash-mydesigns" style="display:none; overflow-y:auto;">
+    <div class="dash-content">
+      <div class="dash-greeting">My <em>Designs</em></div>
+      <div class="dash-greeting-sub">All your saved floor plan projects in one place.</div>
+      <div class="md-stats-row">
+        <div class="md-stat"><div class="md-stat-value" id="md-total">—</div><div class="md-stat-label">Total Designs</div></div>
+        <div class="md-stat"><div class="md-stat-value" id="md-avg">—</div><div class="md-stat-label">Avg Score</div></div>
+        <div class="md-stat"><div class="md-stat-value" id="md-best">—</div><div class="md-stat-label">Best Score</div></div>
+        <div class="md-stat"><div class="md-stat-value">—</div><div class="md-stat-label">Total ft²</div></div>
+      </div>
+      <div class="filter-bar">
+        <div class="filter-chips" id="filter-chips">
+          <button class="chip active" onclick="setFilter('',this)">All</button>
+          <button class="chip" onclick="setFilter('Duplex',this)">Duplex</button>
+          <button class="chip" onclick="setFilter('Single',this)">Single floor</button>
+          <button class="chip" onclick="setFilter('3-floor',this)">3-floor</button>
+          <button class="chip" onclick="setFilter('Compact',this)">Compact</button>
+        </div>
+        <input class="search-input" id="designs-search" placeholder="Search designs…" oninput="loadMyDesigns()">
+      </div>
+      <div class="designs-grid" id="md-designs-grid">
+        <p style="color:var(--ink3);font-size:0.85rem;padding:10px 0;">Loading designs…</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     EDITOR
+══════════════════════════════════ -->
+<div id="page-editor" class="page">
+  <header class="topbar">
+    <div class="topbar-brand" onclick="showPage('dashboard')">
+      <span class="wordmark">Layout Engine</span>
+      <span class="version">v3.0</span>
+    </div>
+    <div class="topbar-actions">
+      <button onclick="showPage('dashboard')">← Dashboard</button>
+      <button onclick="clearAll()">Clear</button>
+      <button onclick="loadExample()">Load example</button>
+      <button class="btn-primary" onclick="runOptimize()">Optimize ↗</button>
+      <div class="account-wrap">
+        <button class="account-btn" id="editorAccountBtn" onclick="toggleEditorMenu()">A</button>
+        <div class="account-menu" id="editorAccountMenu">
+          <div class="account-menu-header">
+            <div class="account-name"  id="editor-acct-name">—</div>
+            <div class="account-email" id="editor-acct-email">—</div>
+          </div>
+          <div class="account-menu-section">
+            <div class="theme-toggle-row" onclick="toggleTheme()">
+              <div class="theme-toggle-left"><span class="menu-icon">◑</span> Dark mode</div>
+              <div class="toggle-track" id="editorThemeTrack"><div class="toggle-thumb"></div></div>
+            </div>
+          </div>
+          <div class="account-menu-section">
+            <div class="menu-item danger" onclick="doSignOut()"><div class="menu-item-label"><span class="menu-icon">→</span> Sign out</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="section-label">Plot dimensions</div>
+      <div class="field-row">
+        <div class="field"><label>Width (ft)</label><input type="number" id="plotWidth" value="30" min="10" max="200" step="1"></div>
+        <div class="field"><label>Depth (ft)</label><input type="number" id="plotHeight" value="40" min="10" max="200" step="1"></div>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="section-label">Open sides</div>
+      <div class="open-sides-wrap">
+        <!-- Compass -->
+        <svg class="compass-svg" width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="30" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+          <circle cx="32" cy="32" r="2.5" fill="var(--ink3)"/>
+          <!-- North needle (red) -->
+          <polygon points="32,6 35,32 32,29 29,32" fill="var(--accent)" opacity="0.85"/>
+          <!-- South needle (muted) -->
+          <polygon points="32,58 35,32 32,35 29,32" fill="var(--ink3)" opacity="0.4"/>
+          <!-- Cardinal labels -->
+          <text x="32" y="5"  text-anchor="middle" font-size="8" font-family="Geist Mono, monospace" fill="var(--accent)"  font-weight="500">N</text>
+          <text x="32" y="62" text-anchor="middle" font-size="8" font-family="Geist Mono, monospace" fill="var(--ink3)">S</text>
+          <text x="4"  y="35" text-anchor="middle" font-size="8" font-family="Geist Mono, monospace" fill="var(--ink3)">W</text>
+          <text x="60" y="35" text-anchor="middle" font-size="8" font-family="Geist Mono, monospace" fill="var(--ink3)">E</text>
+        </svg>
+        <!-- Side buttons grid -->
+        <div class="open-sides-grid">
+          <div></div>
+          <button class="side-btn" id="side-front" onclick="toggleSide('front')">Front</button>
+          <div></div>
+          <button class="side-btn" id="side-left"  onclick="toggleSide('left')">Left</button>
+          <div class="side-btn center-plot">Plot</div>
+          <button class="side-btn" id="side-right" onclick="toggleSide('right')">Right</button>
+          <div></div>
+          <button class="side-btn" id="side-back"  onclick="toggleSide('back')">Back</button>
+          <div></div>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="section-label">Stair position</div>
+      <div class="stair-toggle">
+        <button class="stair-btn"        id="stair-left"   onclick="setStair('left')">Left</button>
+        <button class="stair-btn active" id="stair-center" onclick="setStair('center')">Centre</button>
+        <button class="stair-btn"        id="stair-right"  onclick="setStair('right')">Right</button>
+      </div>
+    </div>
+    <div class="sidebar-section" style="flex:1">
+      <div class="section-label">Floors</div>
+      <div class="floor-list" id="floorList"></div>
+      <button class="add-floor-btn" onclick="addFloor()">+ Add floor</button>
+    </div>
+    <div class="sidebar-section">
+      <button class="run-btn" onclick="runGenerate()">Generate layout</button>
+    </div>
+  </aside>
+
+  <main class="canvas" id="canvas">
+    <div class="empty-state" id="emptyState">
+      <div class="empty-glyph">⌂</div>
+      <p>Configure your plot and floors, then generate or optimize a layout.</p>
+    </div>
+    <div id="resultsContainer" style="display:none; flex-direction:column;">
+      <div class="results-header">
+        <span class="results-title" id="resultsTitle">Generated layout</span>
+        <div class="mode-tabs">
+          <button class="mode-tab active" id="tab-plan" onclick="switchTab('2d')">2D</button>
+          <button class="mode-tab"        id="tab-data" onclick="switchTab('3d')">3D</button>
+        </div>
+      </div>
+      <div id="errorToast" class="error-toast"></div>
+      <div class="results-body" id="resultsBody"></div>
+    </div>
+  </main>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+// GLOBALS
+// ══════════════════════════════════════════════
+let authToken   = localStorage.getItem('le_token') || null
+let currentUser = null
+let sessionRuns = 0
+let activeFilter = ''
+let isDark = localStorage.getItem('theme') === 'dark'
+
+// ══════════════════════════════════════════════
+// THEME
+// ══════════════════════════════════════════════
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light')
+  document.querySelectorAll('.toggle-track').forEach(t => t.classList.toggle('on', isDark))
+}
+function toggleTheme() {
+  isDark = !isDark
+  localStorage.setItem('theme', isDark ? 'dark' : 'light')
+  applyTheme()
+  if (state.results) { if (state.activeTab==='3d') build3DPane(); else buildDetailPane() }
+}
+applyTheme()
+
+// ══════════════════════════════════════════════
+// PAGE ROUTER
+// ══════════════════════════════════════════════
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'))
+  document.getElementById('page-' + name).classList.add('active')
+  if (name === 'dashboard') loadDashboard()
+  window.scrollTo(0, 0)
+}
+
+// ══════════════════════════════════════════════
+// ACCOUNT MENUS
+// ══════════════════════════════════════════════
+function toggleAccountMenu() {
+  const m = document.getElementById('accountMenu')
+  m.classList.toggle('open')
+  document.getElementById('accountBtn').classList.toggle('open', m.classList.contains('open'))
+}
+function closeAccountMenu() {
+  document.getElementById('accountMenu').classList.remove('open')
+  document.getElementById('accountBtn').classList.remove('open')
+}
+function toggleEditorMenu() {
+  document.getElementById('editorAccountMenu').classList.toggle('open')
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('.account-wrap')) {
+    document.querySelectorAll('.account-menu').forEach(m => m.classList.remove('open'))
+    document.querySelectorAll('.account-btn').forEach(b => b.classList.remove('open'))
+  }
+})
+
+// ══════════════════════════════════════════════
+// AUTH TAB
+// ══════════════════════════════════════════════
+function switchAuthTab(t) {
+  document.getElementById('atab-signin').classList.toggle('active', t === 'signin')
+  document.getElementById('atab-register').classList.toggle('active', t === 'register')
+  document.getElementById('aform-signin').style.display   = t === 'signin'   ? 'block' : 'none'
+  document.getElementById('aform-register').style.display = t === 'register' ? 'block' : 'none'
+}
+
+// ══════════════════════════════════════════════
+// LOGIN / REGISTER / SIGN OUT
+// ══════════════════════════════════════════════
+async function doLogin() {
+  const email = document.getElementById('li-email').value.trim()
+  const pass  = document.getElementById('li-pass').value
+  const errEl = document.getElementById('signin-err')
+  errEl.classList.remove('show')
+  showLoading('Signing in…')
+  try {
+    const res  = await fetch('/api/auth/login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ email, password: pass }) })
+    const data = await res.json()
+    hideLoading()
+    if (!res.ok) throw new Error(data.error || 'Login failed')
+    authToken   = data.token
+    currentUser = data.user
+    localStorage.setItem('le_token', authToken)
+    setUserDisplay(data.user)
+    showPage('dashboard')
+  } catch(e) { hideLoading(); errEl.textContent = e.message; errEl.classList.add('show') }
+}
+
+async function doRegister() {
+  const name  = document.getElementById('reg-name').value.trim()
+  const email = document.getElementById('reg-email').value.trim()
+  const pass  = document.getElementById('reg-pass').value
+  const errEl = document.getElementById('reg-err')
+  errEl.classList.remove('show')
+  showLoading('Creating account…')
+  try {
+    const res  = await fetch('/api/auth/register', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ name, email, password: pass }) })
+    const data = await res.json()
+    hideLoading()
+    if (!res.ok) throw new Error(data.error || 'Registration failed')
+    authToken   = data.token
+    currentUser = data.user
+    localStorage.setItem('le_token', authToken)
+    setUserDisplay(data.user)
+    showPage('dashboard')
+  } catch(e) { hideLoading(); errEl.textContent = e.message; errEl.classList.add('show') }
+}
+
+function doSignOut() {
+  authToken = null; currentUser = null
+  localStorage.removeItem('le_token')
+  document.querySelectorAll('.account-menu').forEach(m => m.classList.remove('open'))
+  showPage('landing')
+}
+
+function setUserDisplay(user) {
+  const initials = (user.name || 'U').split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase()
+  document.getElementById('accountBtn').textContent        = initials
+  document.getElementById('editorAccountBtn').textContent  = initials
+  document.getElementById('acct-name').textContent         = user.name
+  document.getElementById('acct-email').textContent        = user.email
+  document.getElementById('editor-acct-name').textContent  = user.name
+  document.getElementById('editor-acct-email').textContent = user.email
+  document.getElementById('dash-firstname').textContent    = user.name.split(' ')[0]
+}
+
+// ══════════════════════════════════════════════
+// DASHBOARD TABS
+// ══════════════════════════════════════════════
+function switchDashTab(tab) {
+  document.getElementById('dtab-home').classList.toggle('active', tab === 'home')
+  document.getElementById('dtab-mydesigns').classList.toggle('active', tab === 'mydesigns')
+  document.getElementById('dash-home').style.display      = tab === 'home'      ? 'block' : 'none'
+  document.getElementById('dash-mydesigns').style.display = tab === 'mydesigns' ? 'block' : 'none'
+  if (tab === 'mydesigns') loadMyDesigns()
+}
+
+// ══════════════════════════════════════════════
+// DASHBOARD DATA
+// ══════════════════════════════════════════════
+async function loadDashboard() {
+  if (!authToken) return
+  document.getElementById('ds-runs').textContent = sessionRuns
+  try {
+    const meRes = await fetch('/api/auth/me', { headers: { Authorization: 'Bearer ' + authToken } })
+    if (meRes.ok) {
+      const { stats } = await meRes.json()
+      document.getElementById('ds-count').textContent = stats.savedDesigns
+      document.getElementById('ds-best').textContent  = stats.bestScore || '—'
+      document.getElementById('ds-avg').textContent   = stats.avgScore  || '—'
+    }
+    const dRes = await fetch('/api/designs', { headers: { Authorization: 'Bearer ' + authToken } })
+    if (dRes.ok) {
+      const { designs } = await dRes.json()
+      renderDesignsGrid('home-designs-grid', designs.slice(0, 5), true)
+    }
+  } catch(e) { console.error(e) }
+}
+
+async function loadMyDesigns() {
+  if (!authToken) return
+  const q   = (document.getElementById('designs-search').value || '').trim()
+  let url   = '/api/designs'
+  const p   = []
+  if (activeFilter) p.push('tag=' + encodeURIComponent(activeFilter))
+  if (q)            p.push('q='   + encodeURIComponent(q))
+  if (p.length) url += '?' + p.join('&')
+  try {
+    const res = await fetch(url, { headers: { Authorization: 'Bearer ' + authToken } })
+    if (res.ok) {
+      const { designs, stats } = await res.json()
+      document.getElementById('md-total').textContent = stats.total
+      document.getElementById('md-avg').textContent   = stats.avgScore  || '—'
+      document.getElementById('md-best').textContent  = stats.bestScore || '—'
+      renderDesignsGrid('md-designs-grid', designs, true)
+    }
+  } catch(e) { console.error(e) }
+}
+
+function setFilter(tag, btn) {
+  activeFilter = tag
+  document.querySelectorAll('#filter-chips .chip').forEach(c => c.classList.remove('active'))
+  btn.classList.add('active')
+  loadMyDesigns()
+}
+
+const THUMB_COLORS = ['#b8d4e8','#e8c8a0','#b8d8b8','#c8b8d8','#d4cfc4','#c0d4e8']
+function renderDesignsGrid(gridId, designs, showNew) {
+  const grid = document.getElementById(gridId)
+  if (!designs.length && !showNew) { grid.innerHTML = '<p style="color:var(--ink3);font-size:0.85rem;padding:10px 0;">No designs yet.</p>'; return }
+  let html = designs.map((d, i) => `
+    <div class="design-card">
+      <div class="design-card-thumb">
+        <span class="design-badge">${d.tag || 'Custom'}</span>
+        <svg viewBox="0 0 200 130" style="width:100%;height:100%;" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3"   y="3"  width="88" height="57" fill="${THUMB_COLORS[i%6]}"     rx="1" opacity="0.8"/>
+          <rect x="95"  y="3"  width="58" height="57" fill="${THUMB_COLORS[(i+1)%6]}" rx="1" opacity="0.8"/>
+          <rect x="157" y="3"  width="40" height="57" fill="${THUMB_COLORS[(i+2)%6]}" rx="1" opacity="0.8"/>
+          <rect x="3"   y="64" width="58" height="63" fill="${THUMB_COLORS[(i+3)%6]}" rx="1" opacity="0.8"/>
+          <rect x="65"  y="64" width="62" height="63" fill="${THUMB_COLORS[(i+4)%6]}" rx="1" opacity="0.8"/>
+          <rect x="131" y="64" width="66" height="63" fill="${THUMB_COLORS[(i+5)%6]}" rx="1" opacity="0.8"/>
+        </svg>
+      </div>
+      <div class="design-card-body">
+        <div class="design-card-name">${d.name}</div>
+        <div class="design-card-meta">
+          <span>🏠 ${d.floors || '?'} floor${d.floors !== 1 ? 's' : ''}</span>
+          ${d.plot ? `<span>📐 ${d.plot.w}×${d.plot.h} ft</span>` : ''}
+          <span class="design-card-score">Score ${d.score || '—'}</span>
+        </div>
+      </div>
+      <div class="design-card-actions">
+        <button class="btn-card" onclick="renameDesign('${d.id}','${(d.name||'').replace(/'/g,"\\'")}')">Rename</button>
+        <button class="btn-card" onclick="deleteDesign('${d.id}')">Delete</button>
+        <button class="btn-card primary" onclick="showPage('editor')">Open</button>
+      </div>
+    </div>`).join('')
+  if (showNew) html += `<div class="design-card-new" onclick="showPage('editor')"><div class="plus">+</div><span>New design</span></div>`
+  grid.innerHTML = html
+}
+
+async function renameDesign(id, current) {
+  const name = prompt('Rename design:', current)
+  if (!name || name === current) return
+  await fetch('/api/designs/' + id, { method:'PATCH', headers:{'Content-Type':'application/json','Authorization':'Bearer '+authToken}, body: JSON.stringify({ name }) })
+  loadDashboard()
+  if (document.getElementById('dash-mydesigns').style.display !== 'none') loadMyDesigns()
+}
+
+async function deleteDesign(id) {
+  if (!confirm('Delete this design?')) return
+  await fetch('/api/designs/' + id, { method:'DELETE', headers:{ Authorization:'Bearer '+authToken } })
+  loadDashboard()
+  if (document.getElementById('dash-mydesigns').style.display !== 'none') loadMyDesigns()
+}
+
+// ══════════════════════════════════════════════
+// EDITOR — state & logic (original, API fixed)
+// ══════════════════════════════════════════════
+const FLOOR_NAMES = ['Ground','First','Second','Third']
+const ROOM_COLORS = { Parking:'#d4cfc4',Gate:'#c4bfb3',Living:'#b8d4e8',Kitchen:'#e8c8a0',Stair:'#c8b8d8',Corridor:'#e8e4dc',Bedroom1:'#b8d8b8',Bedroom2:'#a8d0a8',Bedroom3:'#98c898',Bedroom4:'#88c088',Bathroom:'#c0d4e8',Balcony:'#d4e8c0',default:'#e0dcd4' }
+const ROOM_COLORS_DARK = { Parking:'#2e2c28',Gate:'#262422',Living:'#1a2e40',Kitchen:'#3a2e18',Stair:'#2a2038',Corridor:'#282622',Bedroom1:'#182e18',Bedroom2:'#162a16',Bedroom3:'#142814',Bedroom4:'#122612',Bathroom:'#182030',Balcony:'#1e2e12',default:'#222018' }
+const ROOM_LABEL_COLORS = { Parking:'#6a6560',Gate:'#6a6560',Living:'#1a4060',Kitchen:'#604010',Stair:'#3a2860',Corridor:'#5a5650',Bedroom1:'#1a4a1a',Bedroom2:'#186018',Bedroom3:'#147014',Bedroom4:'#107810',Bathroom:'#204060',Balcony:'#2a4a10',default:'#4a4843' }
+const ROOM_LABEL_DARK  = { Parking:'#7a7870',Gate:'#7a7870',Living:'#7ab0d8',Kitchen:'#d0a060',Stair:'#a098c8',Corridor:'#908c84',Bedroom1:'#80c880',Bedroom2:'#78c078',Bedroom3:'#70b870',Bedroom4:'#68b068',Bathroom:'#80a8c8',Balcony:'#90c860',default:'#a0988c' }
+
+let state = { floors:[], openSides:{front:false,left:false,right:false,back:false}, stairPosition:'center', results:null, selectedLayout:0, activeTab:'2d' }
+
+function init() { addFloor('Ground',true); addFloor('First',true) }
+function addFloor(nameOverride, silent) {
+  const used = state.floors.map(f=>f.name)
+  const name = nameOverride || FLOOR_NAMES.find(n=>!used.includes(n))
+  if (!name) return
+  state.floors.push({ name, rooms:{
+    living:   name==='Ground' ? 1 : 0,
+    kitchen:  name==='Ground' ? 1 : 0,
+    bedroom:  name==='Ground' ? 2 : 3,
+    bathroom: 1,
+    balcony:  name!=='Ground' ? 1 : 0
+  }})
+  renderSidebar()
+}
+function removeFloor(i) { state.floors.splice(i,1); renderSidebar() }
+function setRoomCount(fi, room, val) {
+  state.floors[fi].rooms[room] = Math.max(0, Math.min(room==='bedroom'?4:room==='living'||room==='kitchen'?2:3, parseInt(val)||0))
+  renderSidebar()
+}
+function changeRoom(fi, room, delta) {
+  const max = room==='bedroom'?4 : room==='living'||room==='kitchen'?2 : 3
+  state.floors[fi].rooms[room] = Math.max(0, Math.min(max, (state.floors[fi].rooms[room]||0) + delta))
+  renderSidebar()
+}
+function renderSidebar() {
+  const ROOMS = ['living','kitchen','bedroom','bathroom','balcony']
+  document.getElementById('floorList').innerHTML = state.floors.map((floor,i)=>`
+    <div class="floor-card">
+      <div class="floor-card-header">
+        <span class="floor-card-title">${floor.name} floor</span>
+        <button class="floor-card-remove" onclick="removeFloor(${i})">×</button>
+      </div>
+      <div class="floor-card-body">
+        <div class="room-rows">
+          ${ROOMS.map(r=>`
+            <div class="room-row">
+              <span class="room-row-label">${r}</span>
+              <div class="room-counter">
+                <button class="rc-btn" onclick="changeRoom(${i},'${r}',-1)">−</button>
+                <div class="rc-val">${floor.rooms[r]||0}</div>
+                <button class="rc-btn" onclick="changeRoom(${i},'${r}',1)">+</button>
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>`).join('')
+  const btn=document.querySelector('.add-floor-btn'), canAdd=state.floors.length<FLOOR_NAMES.length
+  btn.disabled=!canAdd; btn.style.opacity=canAdd?'1':'0.4'
+}
+function toggleSide(side) { state.openSides[side]=!state.openSides[side]; document.getElementById('side-'+side).classList.toggle('active',state.openSides[side]) }
+function setStair(pos) { state.stairPosition=pos; document.querySelectorAll('.stair-btn').forEach(b=>b.classList.remove('active')); document.getElementById('stair-'+pos).classList.add('active') }
+function buildPayload() {
+  return { plotWidth:parseFloat(document.getElementById('plotWidth').value), plotHeight:parseFloat(document.getElementById('plotHeight').value), stairPosition:state.stairPosition, openSides:state.openSides, floors:state.floors.map(f=>({ name:f.name, rooms:{ living:f.rooms.living>0, kitchen:f.rooms.kitchen>0, bedroom:f.rooms.bedroom||0, bathroom:f.rooms.bathroom||0, balcony:f.rooms.balcony||0 } })) }
+}
+
+async function runGenerate() {
+  if (!authToken) { showPage('auth'); return }
+  showLoading('Generating layout…')
+  try {
+    const res  = await fetch('/api/layouts/generate', { method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+authToken}, body:JSON.stringify(buildPayload()) })
+    const data = await res.json()
+    if (!res.ok) throw new Error(data.error||'Generation failed')
+    state.results=[{score:data.score,layout:data.layout,config:{}}]; state.selectedLayout=0
+    document.getElementById('resultsTitle').textContent='Generated layout'
+    renderResults(); hideLoading(); sessionRuns++
+    autoSaveDesign(data.layout, data.score)
+  } catch(e) { hideLoading(); showError(e.message) }
+}
+async function runOptimize() {
+  if (!authToken) { showPage('auth'); return }
+  showLoading('Optimizing layouts…')
+  try {
+    const res  = await fetch('/api/layouts/optimise', { method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+authToken}, body:JSON.stringify(buildPayload()) })
+    const data = await res.json()
+    if (!res.ok) throw new Error(data.error||'Optimisation failed')
+    state.results=data.variants; state.selectedLayout=0
+    document.getElementById('resultsTitle').textContent='Top 3 optimized layouts'
+    renderResults(); hideLoading(); sessionRuns++
+  } catch(e) { hideLoading(); showError(e.message) }
+}
+async function autoSaveDesign(layout, score) {
+  if (!authToken) return
+  try {
+    const w=document.getElementById('plotWidth').value, h=document.getElementById('plotHeight').value
+    const fc=state.floors.length, tag=fc===1?'Single':fc===2?'Duplex':'3-floor'
+    await fetch('/api/designs',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+authToken},body:JSON.stringify({name:`${w}×${h} Plot`,tag,plot:{w:parseFloat(w),h:parseFloat(h)},floors:fc,score,layout})})
+  } catch(e) {}
+}
+
+function renderResults() {
+  document.getElementById('emptyState').style.display='none'
+  document.getElementById('resultsContainer').style.display='flex'
+  hideError(); buildResultsBody()
+}
+function switchTab(tab) {
+  state.activeTab=tab
+  document.getElementById('tab-plan').classList.toggle('active',tab==='2d')
+  document.getElementById('tab-data').classList.toggle('active',tab==='3d')
+  buildResultsBody()
+}
+
+
+function buildResultsBody() {
+  const body=document.getElementById('resultsBody'), results=state.results; if(!results)return
+  if(state.activeTab==='3d'){
+    let topHtml=''
+    if(results.length>1){
+      topHtml=`<div class="layouts-grid">${results.map((r,i)=>`<div class="layout-option ${i===state.selectedLayout?'selected':''}" onclick="selectLayout(${i})"><div class="layout-option-header"><span class="layout-rank">#${i+1}</span><span class="layout-score ${scoreClass(r.score)}">${r.score}</span></div><div class="layout-preview"><canvas id="miniCanvas${i}" width="200" height="120"></canvas></div></div>`).join('')}</div>`
+    }
+    body.innerHTML=topHtml+`<div id="detailPane"></div>`
+    if(results.length>1) results.forEach((r,i)=>setTimeout(()=>drawMiniPreview(i,r.layout),0))
+    build3DPane()
+    return
+  }
+  // 2D view
+  let topHtml=''
+  if(results.length>1) {
+    topHtml=`<div class="layouts-grid">${results.map((r,i)=>`<div class="layout-option ${i===state.selectedLayout?'selected':''}" onclick="selectLayout(${i})"><div class="layout-option-header"><span class="layout-rank">#${i+1}</span><span class="layout-score ${scoreClass(r.score)}">${r.score}</span></div><div class="layout-preview"><canvas id="miniCanvas${i}" width="200" height="120"></canvas></div></div>`).join('')}</div>`
+  }
+  body.innerHTML=topHtml+`<div id="detailPane"></div>`
+  if(results.length>1) results.forEach((r,i)=>setTimeout(()=>drawMiniPreview(i,r.layout),0))
+  buildDetailPane()
+}
+function buildDetailPane() {
+  const pane=document.getElementById('detailPane'); if(!pane)return
+  const result=state.results[state.selectedLayout], layout=result.layout
+  const totalArea=Math.round(layout.totalArea), efficiency=Math.round((layout.totalArea/(layout.boundingWidth*layout.boundingHeight))*100)
+  const bedTotal=layout.floors.reduce((s,f)=>s+f.rooms.filter(r=>r.name.startsWith('Bedroom')).length,0)
+  let configHtml=''
+  if(result.config&&Object.keys(result.config).length>0){
+    const c=result.config
+    configHtml=`<div class="score-section-title">Configuration</div><div class="config-tags"><span class="config-tag">stair: ${c.stairPosition||'—'}</span><span class="config-tag ${c.front?'on':''}">front ${c.front?'open':'closed'}</span><span class="config-tag ${c.left?'on':''}">left ${c.left?'open':'closed'}</span><span class="config-tag ${c.right?'on':''}">right ${c.right?'open':'closed'}</span><span class="config-tag ${c.balcony?'on':''}">balcony ${c.balcony?'yes':'no'}</span></div>`
+  }
+  const fpHtml=layout.floors.map((floor,fi)=>`<div class="floor-plan-block"><div class="floor-plan-label">${floor.name} floor — ${floor.rooms.length} spaces</div><div class="floor-plan-wrap"><canvas class="floorplan" id="canvas-${fi}" height="300"></canvas><div class="room-legend" id="legend-${fi}"></div></div></div>`).join('')
+  pane.innerHTML=`<div class="stats-bar"><div class="stat-card"><div class="stat-label">Score</div><div class="stat-value ${scoreClass(result.score)}">${result.score}<span style="font-size:0.65rem;color:var(--ink3)">/200</span></div></div><div class="stat-card"><div class="stat-label">Total area</div><div class="stat-value">${totalArea}<span style="font-size:0.65rem;color:var(--ink3)"> ft²</span></div></div><div class="stat-card"><div class="stat-label">Efficiency</div><div class="stat-value">${efficiency}<span style="font-size:0.65rem;color:var(--ink3)">%</span></div></div><div class="stat-card"><div class="stat-label">Bedrooms</div><div class="stat-value">${bedTotal}</div></div></div>${configHtml}<div class="score-section-title">Floor plans</div><div class="floor-plans">${fpHtml}</div><div class="json-viewer"><div class="json-header" onclick="toggleJson()"><span class="json-header-label">Raw JSON output</span><span style="font-family:'Geist Mono', monospace;font-size:0.7rem;color:var(--ink3)">▸</span></div><div class="json-body" id="jsonBody"><pre>${JSON.stringify(layout,null,2)}</pre></div></div>`
+  setTimeout(()=>{ layout.floors.forEach((floor,fi)=>drawFloorPlan(`canvas-${fi}`,`legend-${fi}`,floor,layout.grid)) },0)
+}
+
+// ── Canvas rendering (original, untouched) ────────────────────────────
+function roomColor(name)  { return(isDark?ROOM_COLORS_DARK:ROOM_COLORS)[name]||(isDark?ROOM_COLORS_DARK:ROOM_COLORS).default }
+function labelColor(name) { return(isDark?ROOM_LABEL_DARK:ROOM_LABEL_COLORS)[name]||(isDark?ROOM_LABEL_DARK:ROOM_LABEL_COLORS).default }
+function drawFloorPlan(canvasId,legendId,floor,grid) {
+  const canvasEl=document.getElementById(canvasId); if(!canvasEl)return
+  const rooms=floor.rooms,maxX=Math.max(...rooms.map(r=>r.x+r.w)),maxY=Math.max(...rooms.map(r=>r.y+r.h))
+  const PAD=24,W=canvasEl.parentElement.offsetWidth||600,scaleX=(W-PAD*2)/maxX,scaleY=Math.min(scaleX,28),H=maxY*scaleY+PAD*2,dpr=window.devicePixelRatio||1
+  canvasEl.width=W*dpr; canvasEl.height=H*dpr; canvasEl.style.width=W+'px'; canvasEl.style.height=H+'px'
+  const ctx=canvasEl.getContext('2d'); ctx.scale(dpr,dpr)
+  ctx.fillStyle=isDark?'#1a1816':'#ffffff'; ctx.fillRect(0,0,W,H)
+  ctx.strokeStyle=isDark?'rgba(255,255,255,0.04)':'rgba(0,0,0,0.04)'; ctx.lineWidth=0.5
+  for(let gx=0;gx<=maxX;gx++){const px=PAD+gx*scaleX;ctx.beginPath();ctx.moveTo(px,PAD);ctx.lineTo(px,PAD+maxY*scaleY);ctx.stroke()}
+  for(let gy=0;gy<=maxY;gy++){const py=PAD+gy*scaleY;ctx.beginPath();ctx.moveTo(PAD,py);ctx.lineTo(PAD+maxX*scaleX,py);ctx.stroke()}
+  const drawnRooms=[]
+  rooms.forEach(room=>{
+    if(room.name==='Gate')return
+    const rx=PAD+room.x*scaleX,ry=PAD+room.y*scaleY,rw=room.w*scaleX,rh=room.h*scaleY
+    ctx.fillStyle=roomColor(room.name);ctx.fillRect(rx,ry,rw,rh)
+    ctx.strokeStyle=isDark?'rgba(255,255,255,0.12)':'rgba(0,0,0,0.18)';ctx.lineWidth=1;ctx.strokeRect(rx+.5,ry+.5,rw-1,rh-1)
+    if(room.doors)room.doors.forEach(door=>drawDoor(ctx,rx,ry,rw,rh,door,scaleX,scaleY))
+    ctx.fillStyle=labelColor(room.name);ctx.textAlign='center';ctx.textBaseline='middle'
+    const dn=room.name.replace(/(\d+)$/,' $1').trim(),areaStr=`${Math.round(room.area)} ft²`,fs=Math.max(7,Math.min(11,rh*0.28,rw*0.13))
+    ctx.font=`500 ${fs}px 'Geist', sans-serif`
+    const cx=rx+rw/2,cy=ry+rh/2
+    if(rh>22&&rw>32){ctx.fillText(dn,cx,cy-5,rw-6);ctx.font=`400 ${Math.max(6,fs-1.5)}px 'Geist Mono', monospace`;ctx.fillStyle=labelColor(room.name)+'aa';ctx.fillText(areaStr,cx,cy+7,rw-6)}
+    else if(rh>12&&rw>20)ctx.fillText(dn,cx,cy,rw-4)
+    drawnRooms.push({name:room.name,fill:roomColor(room.name)})
+  })
+  const parking=rooms.find(r=>r.name==='Parking'),gate=rooms.find(r=>r.name==='Gate')
+  if(parking&&gate){ctx.fillStyle=isDark?'rgba(255,255,255,0.15)':'rgba(0,0,0,0.25)';ctx.fillRect(PAD+gate.x*scaleX,PAD+gate.y*scaleY,gate.w*scaleX,4)}
+  drawNorthArrow(ctx,W-32,32)
+  if(legendId)buildLegend(legendId,drawnRooms)
+}
+function drawDoor(ctx,rx,ry,rw,rh,door,sx,sy){
+  const ds=Math.min(sx*0.8,sy*0.8,12);ctx.strokeStyle='#e8622a';ctx.lineWidth=1.5;let dx,dy
+  switch(door.side){
+    case 'right':  dy=ry+door.offset*sy;dx=rx+rw-1;ctx.clearRect(dx,dy,2,ds);ctx.beginPath();ctx.moveTo(dx,dy);ctx.lineTo(dx,dy+ds);ctx.stroke();ctx.beginPath();ctx.arc(dx,dy,ds,0,Math.PI/2);ctx.stroke();break
+    case 'left':   dy=ry+door.offset*sy;dx=rx;ctx.clearRect(dx-1,dy,2,ds);ctx.beginPath();ctx.moveTo(dx,dy);ctx.lineTo(dx,dy+ds);ctx.stroke();ctx.beginPath();ctx.arc(dx,dy,ds,0,Math.PI/2);ctx.stroke();break
+    case 'top':    dx=rx+door.offset*sx;dy=ry;ctx.clearRect(dx,dy-1,ds,2);ctx.beginPath();ctx.moveTo(dx,dy);ctx.lineTo(dx+ds,dy);ctx.stroke();ctx.beginPath();ctx.arc(dx,dy,ds,0,Math.PI/2);ctx.stroke();break
+    case 'bottom': dx=rx+door.offset*sx;dy=ry+rh-1;ctx.clearRect(dx,dy,ds,2);ctx.beginPath();ctx.moveTo(dx,dy);ctx.lineTo(dx+ds,dy);ctx.stroke();ctx.beginPath();ctx.arc(dx,dy,ds,-Math.PI/2,0);ctx.stroke();break
+  }
+}
+function drawNorthArrow(ctx,x,y){const col=isDark?'rgba(255,255,255,0.25)':'rgba(0,0,0,0.2)';ctx.save();ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y-10);ctx.lineTo(x-4,y+4);ctx.lineTo(x,y);ctx.closePath();ctx.fill();ctx.stroke();ctx.font='8px Geist Mono, monospace';ctx.fillStyle=col;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('N',x,y-16);ctx.restore()}
+function drawMiniPreview(i,layout){
+  const canvasEl=document.getElementById('miniCanvas'+i);if(!canvasEl)return
+  const floor=layout.floors[0],rooms=floor.rooms,maxX=Math.max(...rooms.map(r=>r.x+r.w)),maxY=Math.max(...rooms.map(r=>r.y+r.h))
+  const W=200,H=120,PAD=6,sc=Math.min((W-PAD*2)/maxX,(H-PAD*2)/maxY),ctx=canvasEl.getContext('2d');ctx.clearRect(0,0,W,H)
+  ctx.fillStyle=isDark?'#1a1816':'#f8f6f0';ctx.fillRect(0,0,W,H)
+  rooms.forEach(room=>{if(room.name==='Gate')return;const rx=PAD+room.x*sc,ry=PAD+room.y*sc,rw=room.w*sc,rh=room.h*sc;ctx.fillStyle=roomColor(room.name);ctx.fillRect(rx,ry,rw,rh);ctx.strokeStyle=isDark?'rgba(255,255,255,0.1)':'rgba(0,0,0,0.15)';ctx.lineWidth=0.5;ctx.strokeRect(rx,ry,rw,rh)})
+}
+function buildLegend(legendId,rooms){const el=document.getElementById(legendId);if(!el)return;const seen={};rooms.forEach(r=>{seen[r.name]=r.fill});el.innerHTML=Object.entries(seen).map(([name,fill])=>`<div class="legend-item"><div class="legend-dot" style="background:${fill}"></div><span>${name}</span></div>`).join('')}
+
+// ── Helpers ──────────────────────────────────────────────────────────
+// ── 3D ISOMETRIC VIEW ────────────────────────────────────────────────────
+const ISO_ROOM_COLORS = {
+  Parking:'#b8b49e',OpenYard:'#c8c4ae',Gate:'#a8a49e',
+  Living:'#7aaccc',Dining:'#8ab8d8',Foyer:'#9ac4e4',
+  Kitchen:'#c8a060',Store:'#b89058',Store2:'#b89058',Utility:'#c0985a',
+  Stair:'#a898c8',Landing:'#b8a8d8',Landing2:'#b8a8d8',
+  Corridor:'#d0c8b8',
+  Bedroom1:'#82b882',Bedroom2:'#72aa72',Bedroom3:'#62a262',Bedroom4:'#529a52',
+  Bathroom:'#88aabb',Bathroom2:'#7898a8',Bathroom3:'#6888a0',
+  Balcony:'#a8c870',Passage:'#c0baa8',
+  default:'#c0bcb0'
+}
+
+function isoColor(name) {
+  return ISO_ROOM_COLORS[name] || ISO_ROOM_COLORS.default
+}
+
+function shade(hex, pct) {
+  const n=parseInt(hex.replace('#',''),16)
+  const r=Math.max(0,Math.min(255,(n>>16)+pct))
+  const g=Math.max(0,Math.min(255,((n>>8)&0xFF)+pct))
+  const b=Math.max(0,Math.min(255,(n&0xFF)+pct))
+  return `rgb(${r},${g},${b})`
+}
+
+// Project grid cell (gx,gy,gz) to canvas (px,py)
+// Using cabinet isometric projection
+function isoProject(gx, gy, gz, scale, ox, oy) {
+  const tileW = scale * 1.8
+  const tileH = scale * 0.9
+  const px = ox + (gx - gy) * (tileW / 2)
+  const py = oy + (gx + gy) * (tileH / 2) - gz * scale * 1.1
+  return [px, py]
+}
+
+function drawIsoRoom(ctx, room, wallH, scale, ox, oy, color) {
+  const {x, y, w, h} = room
+  const top   = color
+  const left  = shade(color, -28)
+  const right = shade(color, -48)
+
+  // 8 corners of the box
+  const [ax,ay] = isoProject(x,   y,   0,    scale, ox, oy)
+  const [bx,by] = isoProject(x+w, y,   0,    scale, ox, oy)
+  const [cx,cy] = isoProject(x+w, y+h, 0,    scale, ox, oy)
+  const [dx,dy] = isoProject(x,   y+h, 0,    scale, ox, oy)
+  const [ex,ey] = isoProject(x,   y,   wallH,scale, ox, oy)
+  const [fx,fy] = isoProject(x+w, y,   wallH,scale, ox, oy)
+  const [gx2,gy2]=isoProject(x+w, y+h, wallH,scale, ox, oy)
+  const [hx,hy] = isoProject(x,   y+h, wallH,scale, ox, oy)
+
+  function poly(pts, fill) {
+    ctx.beginPath()
+    ctx.moveTo(pts[0][0], pts[0][1])
+    pts.slice(1).forEach(p => ctx.lineTo(p[0], p[1]))
+    ctx.closePath()
+    ctx.fillStyle = fill
+    ctx.fill()
+    ctx.strokeStyle = 'rgba(0,0,0,0.12)'
+    ctx.lineWidth = 0.5
+    ctx.stroke()
+  }
+
+  // Left face (y-facing)
+  poly([[dx,dy],[cx,cy],[gx2,gy2],[hx,hy]], left)
+  // Right face (x-facing)
+  poly([[bx,by],[cx,cy],[gx2,gy2],[fx,fy]], right)
+  // Top face
+  poly([[ex,ey],[fx,fy],[gx2,gy2],[hx,hy]], top)
+
+  // Room label on top face
+  const lx = (ex+fx+gx2+hx)/4
+  const ly = (ey+fy+gy2+hy)/4
+  const label = room.name.replace(/(\d+)$/,' $1').trim()
+  const fs = Math.max(7, Math.min(10, scale * w * 0.18))
+  ctx.font = `500 ${fs}px 'Geist',sans-serif`
+  ctx.fillStyle = 'rgba(0,0,0,0.55)'
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  ctx.fillText(label, lx, ly, w * scale * 1.2)
+}
+
+function build3DPane() {
+  const pane = document.getElementById('detailPane')
+  if (!pane) return
+  const result = state.results[state.selectedLayout]
+  const layout = result.layout
+  const grid   = layout.grid
+
+  // Stats bar same as 2D
+  const totalArea  = Math.round(layout.totalArea)
+  const efficiency = Math.round((layout.totalArea / (layout.boundingWidth * layout.boundingHeight)) * 100)
+  const bedTotal   = layout.floors.reduce((s,f) => s + f.rooms.filter(r=>r.name.startsWith('Bedroom')).length, 0)
+
+  const floorsHtml = layout.floors.map((floor, fi) => `
+    <div style="margin-bottom:24px;">
+      <div class="floor-plan-label">${floor.name} floor — ${floor.rooms.length} spaces</div>
+      <div class="floor-plan-wrap" style="background:var(--canvas-bg);">
+        <canvas id="iso-${fi}" style="display:block;width:100%;"></canvas>
+      </div>
+    </div>`).join('')
+
+  pane.innerHTML = `
+    <div class="stats-bar">
+      <div class="stat-card"><div class="stat-label">Score</div><div class="stat-value ${scoreClass(result.score)}">${result.score}<span style="font-size:0.65rem;color:var(--ink3)">/200</span></div></div>
+      <div class="stat-card"><div class="stat-label">Total area</div><div class="stat-value">${totalArea}<span style="font-size:0.65rem;color:var(--ink3)"> ft²</span></div></div>
+      <div class="stat-card"><div class="stat-label">Efficiency</div><div class="stat-value">${efficiency}<span style="font-size:0.65rem;color:var(--ink3)">%</span></div></div>
+      <div class="stat-card"><div class="stat-label">Bedrooms</div><div class="stat-value">${bedTotal}</div></div>
+    </div>
+    <div class="score-section-title">3D Isometric View</div>
+    ${floorsHtml}`
+
+  setTimeout(() => {
+    layout.floors.forEach((floor, fi) => {
+      drawIsoFloor(`iso-${fi}`, floor, grid)
+    })
+  }, 0)
+}
+
+function drawIsoFloor(canvasId, floor, grid) {
+  const el = document.getElementById(canvasId)
+  if (!el) return
+  const rooms  = floor.rooms.filter(r => r.name !== 'Gate')
+  const cols   = grid.cols
+  const rows   = grid.rows
+  const dpr    = window.devicePixelRatio || 1
+  const contW  = el.parentElement.offsetWidth || 700
+  const scale  = Math.max(8, Math.min(18, Math.floor(contW / (cols + rows) * 0.75)))
+  const wallH  = Math.max(2, Math.round(scale * 0.8))
+
+  // Canvas size: enough to fit the full iso projection
+  const ox = contW * 0.5
+  const oy = scale * rows * 0.5 + wallH * 2 + 20
+  const canvasH = rows * scale * 1.0 + wallH * 3 + 60
+
+  el.width  = contW * dpr
+  el.height = canvasH * dpr
+  el.style.height = canvasH + 'px'
+  const ctx = el.getContext('2d')
+  ctx.scale(dpr, dpr)
+
+  // Background
+  ctx.fillStyle = isDark ? '#1a1816' : '#f5f3ef'
+  ctx.fillRect(0, 0, contW, canvasH)
+
+  // Sort rooms back-to-front for correct painter's algorithm
+  // In iso: rooms with higher (x+y) are drawn last (in front)
+  const sorted = [...rooms].sort((a, b) => (a.x + a.y) - (b.x + b.y))
+
+  sorted.forEach(room => {
+    const color = isoColor(room.name)
+    drawIsoRoom(ctx, room, wallH, scale, ox, oy, color)
+  })
+}
+
+function selectLayout(i) {
+  state.selectedLayout=i
+  document.querySelectorAll('.layout-option').forEach((el,j)=>el.classList.toggle('selected',j===i))
+  if (state.activeTab === '3d') build3DPane()
+  else buildDetailPane()
+}
+
+function scoreClass(s){return s>=130?'score-high':s>=90?'score-mid':'score-low'}
+function showLoading(msg){document.getElementById('loadingText').textContent=msg||'Loading…';document.getElementById('loadingOverlay').classList.add('show')}
+function hideLoading(){document.getElementById('loadingOverlay').classList.remove('show')}
+function showError(msg){const el=document.getElementById('errorToast');el.textContent=msg;el.classList.add('show');document.getElementById('emptyState').style.display='none';document.getElementById('resultsContainer').style.display='flex'}
+function hideError(){document.getElementById('errorToast').classList.remove('show')}
+function toggleJson(){document.getElementById('jsonBody').classList.toggle('open')}
+function clearAll(){state.results=null;state.selectedLayout=0;document.getElementById('emptyState').style.display='flex';document.getElementById('resultsContainer').style.display='none'}
+function loadExample(){
+  document.getElementById('plotWidth').value='30';document.getElementById('plotHeight').value='40'
+  state.openSides={front:true,left:false,right:false,back:false}
+  document.querySelectorAll('.side-btn').forEach(b=>b.classList.remove('active'))
+  document.getElementById('side-front').classList.add('active')
+  setStair('right')
+  state.floors=[
+    {name:'Ground',rooms:{living:1,kitchen:1,bedroom:2,bathroom:1,balcony:0}},
+    {name:'First', rooms:{living:0,kitchen:0,bedroom:3,bathroom:2,balcony:1}}
+  ]
+  renderSidebar()
+}
+
+// ══════════════════════════════════════════════
+// BOOT
+// ══════════════════════════════════════════════
+;(async () => {
+  if (authToken) {
+    try {
+      const res = await fetch('/api/auth/me', { headers: { Authorization: 'Bearer ' + authToken } })
+      if (res.ok) {
+        const { user, stats } = await res.json()
+        currentUser = user
+        setUserDisplay(user)
+        if (stats) {
+          document.getElementById('ds-count').textContent = stats.savedDesigns
+          document.getElementById('ds-best').textContent  = stats.bestScore || '—'
+          document.getElementById('ds-avg').textContent   = stats.avgScore  || '—'
+        }
+        showPage('dashboard')
+        return
+      }
+    } catch(e) {}
+    authToken = null
+    localStorage.removeItem('le_token')
+  }
+  showPage('landing')
+})()
+
+init()
+</script>
+</body>
+</html>
