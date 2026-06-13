@@ -1,0 +1,5204 @@
+{
+  "users": {
+    "demo-arjun-001": {
+      "id": "demo-arjun-001",
+      "name": "Arjun Sharma",
+      "email": "demo@layout.ai",
+      "passwordHash": "14853c12c3ff8490e7b71b36cc5ff24e152aba9412597dccd37b4138d449239a",
+      "plan": "pro",
+      "createdAt": "2026-04-13T11:00:21.488Z"
+    },
+    "feb8bd49ab3c4743e224": {
+      "id": "feb8bd49ab3c4743e224",
+      "name": "Aryan",
+      "email": "aryansachan1123098@gmail.com",
+      "passwordHash": "d9d652ca0a01c1a4e6fcf9f95a1141bb82164e759193d38543dfeb023d2f3346",
+      "plan": "free",
+      "createdAt": "2026-04-13T11:00:51.786Z"
+    }
+  },
+  "designs": {
+    "26e45614024dda37e42d": {
+      "id": "26e45614024dda37e42d",
+      "userId": "demo-arjun-001",
+      "layout": null,
+      "createdAt": "2026-04-13T11:00:21.490Z",
+      "name": "30x40 Corner Plot",
+      "tag": "Duplex",
+      "plot": {
+        "w": 30,
+        "h": 40
+      },
+      "floors": 2,
+      "score": 112
+    },
+    "888aa9693a6472c00860": {
+      "id": "888aa9693a6472c00860",
+      "userId": "demo-arjun-001",
+      "layout": null,
+      "createdAt": "2026-04-13T11:00:21.490Z",
+      "name": "25x50 North-facing",
+      "tag": "3-floor",
+      "plot": {
+        "w": 25,
+        "h": 50
+      },
+      "floors": 3,
+      "score": 118
+    },
+    "fe37b66f15bb08e63fe7": {
+      "id": "fe37b66f15bb08e63fe7",
+      "userId": "demo-arjun-001",
+      "layout": null,
+      "createdAt": "2026-04-13T11:00:21.490Z",
+      "name": "40x60 Bungalow",
+      "tag": "Single",
+      "plot": {
+        "w": 40,
+        "h": 60
+      },
+      "floors": 1,
+      "score": 105
+    },
+    "2fee6395935753c4799c": {
+      "id": "2fee6395935753c4799c",
+      "userId": "demo-arjun-001",
+      "layout": null,
+      "createdAt": "2026-04-13T11:00:21.490Z",
+      "name": "20x30 Studio",
+      "tag": "Compact",
+      "plot": {
+        "w": 20,
+        "h": 30
+      },
+      "floors": 2,
+      "score": 92
+    },
+    "a9510cfdac05513f1243": {
+      "id": "a9510cfdac05513f1243",
+      "userId": "demo-arjun-001",
+      "layout": null,
+      "createdAt": "2026-04-13T11:00:21.491Z",
+      "name": "35x45 East-facing",
+      "tag": "Duplex",
+      "plot": {
+        "w": 35,
+        "h": 45
+      },
+      "floors": 2,
+      "score": 109
+    },
+    "d1f936b840e990e4b9a6": {
+      "id": "d1f936b840e990e4b9a6",
+      "userId": "feb8bd49ab3c4743e224",
+      "name": "30×40 Plot",
+      "tag": "Duplex",
+      "plot": {
+        "w": 30,
+        "h": 40
+      },
+      "floors": 2,
+      "score": 94,
+      "layout": {
+        "grid": {
+          "cellSize": 1,
+          "cols": 29,
+          "rows": 39,
+          "frontSetback": 5,
+          "usableRows": 34,
+          "wallThickness": 0.5,
+          "plotWidth": 30,
+          "plotHeight": 40
+        },
+        "floors": [
+          {
+            "name": "Ground",
+            "rooms": [
+              {
+                "name": "Parking",
+                "x": 6,
+                "y": 0,
+                "w": 16,
+                "h": 5,
+                "breadth": 16,
+                "length": 5,
+                "area": 80
+              },
+              {
+                "name": "Gate",
+                "x": 12,
+                "y": 0,
+                "w": 3,
+                "h": 1,
+                "breadth": 3,
+                "length": 1,
+                "area": 3
+              },
+              {
+                "name": "Garage",
+                "x": 0,
+                "y": 0,
+                "w": 6,
+                "h": 5,
+                "breadth": 6,
+                "length": 5,
+                "area": 30
+              },
+              {
+                "name": "Garage2",
+                "x": 22,
+                "y": 0,
+                "w": 7,
+                "h": 5,
+                "breadth": 7,
+                "length": 5,
+                "area": 35
+              },
+              {
+                "name": "Living",
+                "x": 0,
+                "y": 5,
+                "w": 17,
+                "h": 11,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 5
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 6
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 14
+                  }
+                ],
+                "breadth": 17,
+                "length": 11,
+                "area": 187
+              },
+              {
+                "name": "Dining",
+                "x": 17,
+                "y": 5,
+                "w": 12,
+                "h": 11,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 5
+                  }
+                ],
+                "breadth": 12,
+                "length": 11,
+                "area": 132
+              },
+              {
+                "name": "Stair",
+                "x": 13,
+                "y": 16,
+                "w": 3,
+                "h": 6,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 1
+                  },
+                  {
+                    "side": "left",
+                    "offset": 3
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 1
+                  }
+                ],
+                "breadth": 3,
+                "length": 6,
+                "area": 18
+              },
+              {
+                "name": "Kitchen",
+                "x": 0,
+                "y": 16,
+                "w": 13,
+                "h": 6,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 6
+                  },
+                  {
+                    "side": "right",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 6,
+                "area": 78
+              },
+              {
+                "name": "Utility",
+                "x": 16,
+                "y": 16,
+                "w": 5,
+                "h": 6,
+                "breadth": 5,
+                "length": 6,
+                "area": 30
+              },
+              {
+                "name": "Corridor",
+                "x": 13,
+                "y": 22,
+                "w": 3,
+                "h": 17,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 1
+                  },
+                  {
+                    "side": "left",
+                    "offset": 6
+                  },
+                  {
+                    "side": "right",
+                    "offset": 6
+                  },
+                  {
+                    "side": "left",
+                    "offset": 14
+                  }
+                ],
+                "breadth": 3,
+                "length": 17,
+                "area": 51
+              },
+              {
+                "name": "Bedroom1",
+                "x": 0,
+                "y": 22,
+                "w": 13,
+                "h": 12,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 6
+                  }
+                ],
+                "breadth": 13,
+                "length": 12,
+                "area": 156
+              },
+              {
+                "name": "Bedroom2",
+                "x": 16,
+                "y": 22,
+                "w": 13,
+                "h": 12,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 6
+                  }
+                ],
+                "breadth": 13,
+                "length": 12,
+                "area": 156
+              },
+              {
+                "name": "Bathroom",
+                "x": 0,
+                "y": 34,
+                "w": 13,
+                "h": 5,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 2
+                  }
+                ],
+                "breadth": 13,
+                "length": 5,
+                "area": 65
+              },
+              {
+                "name": "ExtraRoom",
+                "x": 21,
+                "y": 16,
+                "w": 8,
+                "h": 6,
+                "breadth": 8,
+                "length": 6,
+                "area": 48
+              }
+            ],
+            "doors": [
+              {
+                "between": [
+                  "Living",
+                  "Dining"
+                ]
+              },
+              {
+                "between": [
+                  "Living",
+                  "Kitchen"
+                ]
+              },
+              {
+                "between": [
+                  "Living",
+                  "Stair"
+                ]
+              },
+              {
+                "between": [
+                  "Dining",
+                  "Kitchen"
+                ]
+              },
+              {
+                "between": [
+                  "Kitchen",
+                  "Stair"
+                ]
+              },
+              {
+                "between": [
+                  "Stair",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom1"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom2"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bathroom"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "ExtraRoom"
+                ]
+              }
+            ],
+            "requestedRooms": {
+              "living": true,
+              "kitchen": true,
+              "bedroom": 2,
+              "bathroom": 1,
+              "balcony": 0,
+              "walkInCloset": false,
+              "extraRoom": false
+            }
+          },
+          {
+            "name": "First",
+            "rooms": [
+              {
+                "name": "Balcony",
+                "x": 0,
+                "y": 0,
+                "w": 29,
+                "h": 3,
+                "breadth": 29,
+                "length": 3,
+                "area": 87
+              },
+              {
+                "name": "Stair",
+                "x": 13,
+                "y": 3,
+                "w": 3,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 3
+                  },
+                  {
+                    "side": "right",
+                    "offset": 3
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 1
+                  }
+                ],
+                "breadth": 3,
+                "length": 7,
+                "area": 21
+              },
+              {
+                "name": "Landing",
+                "x": 0,
+                "y": 3,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Landing2",
+                "x": 16,
+                "y": 3,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Corridor",
+                "x": 13,
+                "y": 10,
+                "w": 3,
+                "h": 29,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 1
+                  },
+                  {
+                    "side": "left",
+                    "offset": 6
+                  },
+                  {
+                    "side": "left",
+                    "offset": 18
+                  },
+                  {
+                    "side": "right",
+                    "offset": 12
+                  },
+                  {
+                    "side": "left",
+                    "offset": 26
+                  }
+                ],
+                "breadth": 3,
+                "length": 29,
+                "area": 87
+              },
+              {
+                "name": "Bedroom1",
+                "x": 0,
+                "y": 10,
+                "w": 13,
+                "h": 12,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 6
+                  }
+                ],
+                "breadth": 13,
+                "length": 12,
+                "area": 156
+              },
+              {
+                "name": "Bedroom2",
+                "x": 0,
+                "y": 22,
+                "w": 13,
+                "h": 12,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 6
+                  }
+                ],
+                "breadth": 13,
+                "length": 12,
+                "area": 156
+              },
+              {
+                "name": "Bedroom3",
+                "x": 16,
+                "y": 10,
+                "w": 13,
+                "h": 24,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 12
+                  }
+                ],
+                "breadth": 13,
+                "length": 24,
+                "area": 312
+              },
+              {
+                "name": "Bathroom",
+                "x": 0,
+                "y": 34,
+                "w": 13,
+                "h": 5,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 2
+                  }
+                ],
+                "breadth": 13,
+                "length": 5,
+                "area": 65
+              }
+            ],
+            "doors": [
+              {
+                "between": [
+                  "Stair",
+                  "Landing"
+                ]
+              },
+              {
+                "between": [
+                  "Stair",
+                  "Landing2"
+                ]
+              },
+              {
+                "between": [
+                  "Stair",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Landing",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Landing2",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom1"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom2"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom3"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bathroom"
+                ]
+              }
+            ],
+            "requestedRooms": {
+              "living": false,
+              "kitchen": false,
+              "bedroom": 3,
+              "bathroom": 1,
+              "balcony": 1,
+              "walkInCloset": false,
+              "extraRoom": false
+            }
+          }
+        ],
+        "totalArea": 2135,
+        "boundingWidth": 29,
+        "boundingHeight": 39
+      },
+      "createdAt": "2026-04-13T11:00:59.776Z"
+    },
+    "69bc1d5980c635daf956": {
+      "id": "69bc1d5980c635daf956",
+      "userId": "feb8bd49ab3c4743e224",
+      "name": "60×80 Plot",
+      "tag": "Duplex",
+      "plot": {
+        "w": 60,
+        "h": 80
+      },
+      "floors": 2,
+      "score": 91,
+      "layout": {
+        "grid": {
+          "cellSize": 1,
+          "cols": 59,
+          "rows": 79,
+          "frontSetback": 10,
+          "usableRows": 69,
+          "wallThickness": 0.5,
+          "plotWidth": 60,
+          "plotHeight": 80
+        },
+        "floors": [
+          {
+            "name": "Ground",
+            "rooms": [
+              {
+                "name": "Parking",
+                "x": 13,
+                "y": 0,
+                "w": 32,
+                "h": 10,
+                "breadth": 32,
+                "length": 10,
+                "area": 320
+              },
+              {
+                "name": "Gate",
+                "x": 27,
+                "y": 0,
+                "w": 3,
+                "h": 1,
+                "breadth": 3,
+                "length": 1,
+                "area": 3
+              },
+              {
+                "name": "Garage",
+                "x": 0,
+                "y": 0,
+                "w": 13,
+                "h": 10,
+                "breadth": 13,
+                "length": 10,
+                "area": 130
+              },
+              {
+                "name": "Garage2",
+                "x": 45,
+                "y": 0,
+                "w": 14,
+                "h": 10,
+                "breadth": 14,
+                "length": 10,
+                "area": 140
+              },
+              {
+                "name": "Living",
+                "x": 0,
+                "y": 10,
+                "w": 35,
+                "h": 24,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 12
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 33
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 29
+                  }
+                ],
+                "breadth": 35,
+                "length": 24,
+                "area": 840
+              },
+              {
+                "name": "Dining",
+                "x": 35,
+                "y": 10,
+                "w": 24,
+                "h": 24,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 12
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 12
+                  }
+                ],
+                "breadth": 24,
+                "length": 24,
+                "area": 576
+              },
+              {
+                "name": "Stair",
+                "x": 27,
+                "y": 34,
+                "w": 4,
+                "h": 12,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 2
+                  },
+                  {
+                    "side": "right",
+                    "offset": 6
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 2
+                  }
+                ],
+                "breadth": 4,
+                "length": 12,
+                "area": 48
+              },
+              {
+                "name": "Kitchen",
+                "x": 31,
+                "y": 34,
+                "w": 28,
+                "h": 12,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 2
+                  },
+                  {
+                    "side": "top",
+                    "offset": 16
+                  },
+                  {
+                    "side": "left",
+                    "offset": 6
+                  }
+                ],
+                "breadth": 28,
+                "length": 12,
+                "area": 336
+              },
+              {
+                "name": "Utility",
+                "x": 0,
+                "y": 34,
+                "w": 11,
+                "h": 12,
+                "breadth": 11,
+                "length": 12,
+                "area": 132
+              },
+              {
+                "name": "Corridor",
+                "x": 26,
+                "y": 46,
+                "w": 6,
+                "h": 33,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 3
+                  },
+                  {
+                    "side": "left",
+                    "offset": 14
+                  },
+                  {
+                    "side": "right",
+                    "offset": 14
+                  },
+                  {
+                    "side": "left",
+                    "offset": 30
+                  },
+                  {
+                    "side": "top",
+                    "offset": 0
+                  }
+                ],
+                "breadth": 6,
+                "length": 33,
+                "area": 198
+              },
+              {
+                "name": "Bedroom1",
+                "x": 0,
+                "y": 46,
+                "w": 26,
+                "h": 28,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 14
+                  }
+                ],
+                "breadth": 26,
+                "length": 28,
+                "area": 728
+              },
+              {
+                "name": "Bedroom2",
+                "x": 32,
+                "y": 46,
+                "w": 27,
+                "h": 28,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 14
+                  }
+                ],
+                "breadth": 27,
+                "length": 28,
+                "area": 756
+              },
+              {
+                "name": "Bathroom",
+                "x": 0,
+                "y": 74,
+                "w": 26,
+                "h": 5,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 2
+                  }
+                ],
+                "breadth": 26,
+                "length": 5,
+                "area": 130
+              },
+              {
+                "name": "ExtraRoom",
+                "x": 11,
+                "y": 34,
+                "w": 16,
+                "h": 12,
+                "doors": [
+                  {
+                    "side": "bottom",
+                    "offset": 15
+                  }
+                ],
+                "breadth": 16,
+                "length": 12,
+                "area": 192
+              }
+            ],
+            "doors": [
+              {
+                "between": [
+                  "Living",
+                  "Dining"
+                ]
+              },
+              {
+                "between": [
+                  "Living",
+                  "Kitchen"
+                ]
+              },
+              {
+                "between": [
+                  "Living",
+                  "Stair"
+                ]
+              },
+              {
+                "between": [
+                  "Dining",
+                  "Kitchen"
+                ]
+              },
+              {
+                "between": [
+                  "Kitchen",
+                  "Stair"
+                ]
+              },
+              {
+                "between": [
+                  "Stair",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom1"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom2"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bathroom"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "ExtraRoom"
+                ]
+              }
+            ],
+            "requestedRooms": {
+              "living": true,
+              "kitchen": true,
+              "bedroom": 2,
+              "bathroom": 1,
+              "balcony": 0,
+              "walkInCloset": false,
+              "extraRoom": false
+            }
+          },
+          {
+            "name": "First",
+            "rooms": [
+              {
+                "name": "Balcony",
+                "x": 0,
+                "y": 0,
+                "w": 59,
+                "h": 6,
+                "breadth": 59,
+                "length": 6,
+                "area": 354
+              },
+              {
+                "name": "Stair",
+                "x": 27,
+                "y": 6,
+                "w": 4,
+                "h": 14,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 7
+                  },
+                  {
+                    "side": "right",
+                    "offset": 7
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 2
+                  }
+                ],
+                "breadth": 4,
+                "length": 14,
+                "area": 56
+              },
+              {
+                "name": "Landing",
+                "x": 0,
+                "y": 6,
+                "w": 27,
+                "h": 14,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 7
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 26
+                  }
+                ],
+                "breadth": 27,
+                "length": 14,
+                "area": 378
+              },
+              {
+                "name": "Landing2",
+                "x": 31,
+                "y": 6,
+                "w": 28,
+                "h": 14,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 7
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 0
+                  }
+                ],
+                "breadth": 28,
+                "length": 14,
+                "area": 392
+              },
+              {
+                "name": "Corridor",
+                "x": 26,
+                "y": 20,
+                "w": 6,
+                "h": 59,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 3
+                  },
+                  {
+                    "side": "top",
+                    "offset": 0
+                  },
+                  {
+                    "side": "top",
+                    "offset": 5
+                  },
+                  {
+                    "side": "left",
+                    "offset": 13
+                  },
+                  {
+                    "side": "left",
+                    "offset": 40
+                  },
+                  {
+                    "side": "right",
+                    "offset": 27
+                  },
+                  {
+                    "side": "left",
+                    "offset": 56
+                  }
+                ],
+                "breadth": 6,
+                "length": 59,
+                "area": 354
+              },
+              {
+                "name": "Bedroom1",
+                "x": 0,
+                "y": 20,
+                "w": 26,
+                "h": 27,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 13
+                  }
+                ],
+                "breadth": 26,
+                "length": 27,
+                "area": 702
+              },
+              {
+                "name": "Bedroom2",
+                "x": 0,
+                "y": 47,
+                "w": 26,
+                "h": 27,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 13
+                  }
+                ],
+                "breadth": 26,
+                "length": 27,
+                "area": 702
+              },
+              {
+                "name": "Bedroom3",
+                "x": 32,
+                "y": 20,
+                "w": 27,
+                "h": 54,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 27
+                  }
+                ],
+                "breadth": 27,
+                "length": 54,
+                "area": 1458
+              },
+              {
+                "name": "Bathroom",
+                "x": 0,
+                "y": 74,
+                "w": 26,
+                "h": 5,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 2
+                  }
+                ],
+                "breadth": 26,
+                "length": 5,
+                "area": 130
+              }
+            ],
+            "doors": [
+              {
+                "between": [
+                  "Stair",
+                  "Landing"
+                ]
+              },
+              {
+                "between": [
+                  "Stair",
+                  "Landing2"
+                ]
+              },
+              {
+                "between": [
+                  "Stair",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Landing",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Landing2",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom1"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom2"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom3"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bathroom"
+                ]
+              }
+            ],
+            "requestedRooms": {
+              "living": false,
+              "kitchen": false,
+              "bedroom": 3,
+              "bathroom": 1,
+              "balcony": 1,
+              "walkInCloset": false,
+              "extraRoom": false
+            }
+          }
+        ],
+        "totalArea": 9055,
+        "boundingWidth": 59,
+        "boundingHeight": 79
+      },
+      "createdAt": "2026-04-13T11:01:20.736Z"
+    },
+    "be62f3b5320bf044e4ad": {
+      "id": "be62f3b5320bf044e4ad",
+      "userId": "demo-arjun-001",
+      "name": "30×40 Plot",
+      "tag": "Duplex",
+      "plot": {
+        "w": 30,
+        "h": 40
+      },
+      "floors": 2,
+      "score": 96,
+      "layout": {
+        "grid": {
+          "cellSize": 1,
+          "cols": 29,
+          "rows": 39,
+          "frontSetback": 5,
+          "usableRows": 34,
+          "wallThickness": 0.5,
+          "plotWidth": 30,
+          "plotHeight": 40
+        },
+        "floors": [
+          {
+            "name": "Ground",
+            "rooms": [
+              {
+                "name": "Parking",
+                "x": 6,
+                "y": 0,
+                "w": 16,
+                "h": 5,
+                "breadth": 16,
+                "length": 5,
+                "area": 80
+              },
+              {
+                "name": "Gate",
+                "x": 12,
+                "y": 0,
+                "w": 3,
+                "h": 1,
+                "breadth": 3,
+                "length": 1,
+                "area": 3
+              },
+              {
+                "name": "Garage",
+                "x": 0,
+                "y": 0,
+                "w": 6,
+                "h": 5,
+                "breadth": 6,
+                "length": 5,
+                "area": 30
+              },
+              {
+                "name": "Garage2",
+                "x": 22,
+                "y": 0,
+                "w": 7,
+                "h": 5,
+                "breadth": 7,
+                "length": 5,
+                "area": 35
+              },
+              {
+                "name": "Living",
+                "x": 0,
+                "y": 5,
+                "w": 17,
+                "h": 10,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 5
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 6
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 14
+                  },
+                  {
+                    "side": "top",
+                    "offset": 8
+                  }
+                ],
+                "breadth": 17,
+                "length": 10,
+                "area": 170
+              },
+              {
+                "name": "Dining",
+                "x": 17,
+                "y": 5,
+                "w": 12,
+                "h": 10,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 5
+                  }
+                ],
+                "breadth": 12,
+                "length": 10,
+                "area": 120
+              },
+              {
+                "name": "Stair",
+                "x": 13,
+                "y": 15,
+                "w": 3,
+                "h": 6,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 1
+                  },
+                  {
+                    "side": "left",
+                    "offset": 3
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 1
+                  }
+                ],
+                "breadth": 3,
+                "length": 6,
+                "area": 18
+              },
+              {
+                "name": "Kitchen",
+                "x": 0,
+                "y": 15,
+                "w": 13,
+                "h": 6,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 6
+                  },
+                  {
+                    "side": "right",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 6,
+                "area": 78
+              },
+              {
+                "name": "Utility",
+                "x": 16,
+                "y": 15,
+                "w": 5,
+                "h": 6,
+                "breadth": 5,
+                "length": 6,
+                "area": 30
+              },
+              {
+                "name": "Corridor",
+                "x": 13,
+                "y": 21,
+                "w": 3,
+                "h": 18,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 1
+                  },
+                  {
+                    "side": "left",
+                    "offset": 3
+                  },
+                  {
+                    "side": "left",
+                    "offset": 10
+                  },
+                  {
+                    "side": "right",
+                    "offset": 3
+                  },
+                  {
+                    "side": "right",
+                    "offset": 10
+                  },
+                  {
+                    "side": "right",
+                    "offset": 15
+                  },
+                  {
+                    "side": "left",
+                    "offset": 15
+                  }
+                ],
+                "breadth": 3,
+                "length": 18,
+                "area": 54
+              },
+              {
+                "name": "Bedroom1",
+                "x": 0,
+                "y": 21,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Bedroom2",
+                "x": 0,
+                "y": 28,
+                "w": 13,
+                "h": 6,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 6,
+                "area": 78
+              },
+              {
+                "name": "Bedroom3",
+                "x": 16,
+                "y": 21,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Bedroom4",
+                "x": 16,
+                "y": 28,
+                "w": 13,
+                "h": 6,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 6,
+                "area": 78
+              },
+              {
+                "name": "Bathroom",
+                "x": 0,
+                "y": 34,
+                "w": 6,
+                "h": 5,
+                "breadth": 6,
+                "length": 5,
+                "area": 30
+              },
+              {
+                "name": "Bathroom3",
+                "x": 6,
+                "y": 34,
+                "w": 7,
+                "h": 5,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 2
+                  }
+                ],
+                "breadth": 7,
+                "length": 5,
+                "area": 35
+              },
+              {
+                "name": "Bathroom2",
+                "x": 16,
+                "y": 34,
+                "w": 13,
+                "h": 5,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 2
+                  }
+                ],
+                "breadth": 13,
+                "length": 5,
+                "area": 65
+              },
+              {
+                "name": "ExtraRoom",
+                "x": 21,
+                "y": 15,
+                "w": 8,
+                "h": 6,
+                "breadth": 8,
+                "length": 6,
+                "area": 48
+              }
+            ],
+            "doors": [
+              {
+                "between": [
+                  "Living",
+                  "Dining"
+                ]
+              },
+              {
+                "between": [
+                  "Living",
+                  "Kitchen"
+                ]
+              },
+              {
+                "between": [
+                  "Living",
+                  "Stair"
+                ]
+              },
+              {
+                "between": [
+                  "Dining",
+                  "Kitchen"
+                ]
+              },
+              {
+                "between": [
+                  "Kitchen",
+                  "Stair"
+                ]
+              },
+              {
+                "between": [
+                  "Stair",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom1"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom2"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom3"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom4"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bathroom"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bathroom2"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bathroom3"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "ExtraRoom"
+                ]
+              }
+            ],
+            "requestedRooms": {
+              "living": true,
+              "kitchen": true,
+              "bedroom": 4,
+              "bathroom": 3,
+              "balcony": 0,
+              "walkInCloset": false,
+              "extraRoom": false
+            }
+          },
+          {
+            "name": "First",
+            "rooms": [
+              {
+                "name": "Balcony",
+                "x": 0,
+                "y": 0,
+                "w": 29,
+                "h": 3,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 14
+                  }
+                ],
+                "breadth": 29,
+                "length": 3,
+                "area": 87
+              },
+              {
+                "name": "Stair",
+                "x": 13,
+                "y": 3,
+                "w": 3,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 3
+                  },
+                  {
+                    "side": "right",
+                    "offset": 3
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 1
+                  }
+                ],
+                "breadth": 3,
+                "length": 7,
+                "area": 21
+              },
+              {
+                "name": "Landing",
+                "x": 0,
+                "y": 3,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Landing2",
+                "x": 16,
+                "y": 3,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Corridor",
+                "x": 13,
+                "y": 10,
+                "w": 3,
+                "h": 29,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 1
+                  },
+                  {
+                    "side": "left",
+                    "offset": 6
+                  },
+                  {
+                    "side": "left",
+                    "offset": 18
+                  },
+                  {
+                    "side": "right",
+                    "offset": 6
+                  },
+                  {
+                    "side": "right",
+                    "offset": 18
+                  },
+                  {
+                    "side": "left",
+                    "offset": 26
+                  },
+                  {
+                    "side": "right",
+                    "offset": 26
+                  }
+                ],
+                "breadth": 3,
+                "length": 29,
+                "area": 87
+              },
+              {
+                "name": "Bedroom1",
+                "x": 0,
+                "y": 10,
+                "w": 13,
+                "h": 12,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 6
+                  }
+                ],
+                "breadth": 13,
+                "length": 12,
+                "area": 156
+              },
+              {
+                "name": "Bedroom2",
+                "x": 0,
+                "y": 22,
+                "w": 13,
+                "h": 12,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 6
+                  }
+                ],
+                "breadth": 13,
+                "length": 12,
+                "area": 156
+              },
+              {
+                "name": "Bedroom3",
+                "x": 16,
+                "y": 10,
+                "w": 13,
+                "h": 12,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 6
+                  }
+                ],
+                "breadth": 13,
+                "length": 12,
+                "area": 156
+              },
+              {
+                "name": "Bedroom4",
+                "x": 16,
+                "y": 22,
+                "w": 13,
+                "h": 12,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 6
+                  }
+                ],
+                "breadth": 13,
+                "length": 12,
+                "area": 156
+              },
+              {
+                "name": "Bathroom",
+                "x": 0,
+                "y": 34,
+                "w": 13,
+                "h": 5,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 2
+                  }
+                ],
+                "breadth": 13,
+                "length": 5,
+                "area": 65
+              },
+              {
+                "name": "Bathroom2",
+                "x": 16,
+                "y": 34,
+                "w": 13,
+                "h": 5,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 2
+                  }
+                ],
+                "breadth": 13,
+                "length": 5,
+                "area": 65
+              }
+            ],
+            "doors": [
+              {
+                "between": [
+                  "Stair",
+                  "Landing"
+                ]
+              },
+              {
+                "between": [
+                  "Stair",
+                  "Landing2"
+                ]
+              },
+              {
+                "between": [
+                  "Stair",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Landing",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Landing2",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom1"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom2"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom3"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom4"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bathroom"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bathroom2"
+                ]
+              }
+            ],
+            "requestedRooms": {
+              "living": false,
+              "kitchen": false,
+              "bedroom": 4,
+              "bathroom": 2,
+              "balcony": 1,
+              "walkInCloset": false,
+              "extraRoom": false
+            }
+          }
+        ],
+        "totalArea": 2265,
+        "boundingWidth": 29,
+        "boundingHeight": 39
+      },
+      "createdAt": "2026-04-13T16:51:16.532Z"
+    },
+    "00d967b6e46d3ebccc4a": {
+      "id": "00d967b6e46d3ebccc4a",
+      "userId": "demo-arjun-001",
+      "name": "30×40 Plot",
+      "tag": "Duplex",
+      "plot": {
+        "w": 30,
+        "h": 40
+      },
+      "floors": 2,
+      "score": 94,
+      "layout": {
+        "grid": {
+          "cellSize": 1,
+          "cols": 29,
+          "rows": 39,
+          "frontSetback": 5,
+          "usableRows": 34,
+          "wallThickness": 0.5,
+          "plotWidth": 30,
+          "plotHeight": 40
+        },
+        "floors": [
+          {
+            "name": "Ground",
+            "rooms": [
+              {
+                "name": "Parking",
+                "x": 6,
+                "y": 0,
+                "w": 16,
+                "h": 5,
+                "breadth": 16,
+                "length": 5,
+                "area": 80
+              },
+              {
+                "name": "Gate",
+                "x": 12,
+                "y": 0,
+                "w": 3,
+                "h": 1,
+                "breadth": 3,
+                "length": 1,
+                "area": 3
+              },
+              {
+                "name": "Garage",
+                "x": 0,
+                "y": 0,
+                "w": 6,
+                "h": 5,
+                "breadth": 6,
+                "length": 5,
+                "area": 30
+              },
+              {
+                "name": "Garage2",
+                "x": 22,
+                "y": 0,
+                "w": 7,
+                "h": 5,
+                "breadth": 7,
+                "length": 5,
+                "area": 35
+              },
+              {
+                "name": "Living",
+                "x": 0,
+                "y": 5,
+                "w": 17,
+                "h": 10,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 5
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 6
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 14
+                  }
+                ],
+                "breadth": 17,
+                "length": 10,
+                "area": 170
+              },
+              {
+                "name": "Dining",
+                "x": 17,
+                "y": 5,
+                "w": 12,
+                "h": 10,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 5
+                  }
+                ],
+                "breadth": 12,
+                "length": 10,
+                "area": 120
+              },
+              {
+                "name": "Stair",
+                "x": 13,
+                "y": 15,
+                "w": 3,
+                "h": 6,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 1
+                  },
+                  {
+                    "side": "left",
+                    "offset": 3
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 1
+                  }
+                ],
+                "breadth": 3,
+                "length": 6,
+                "area": 18
+              },
+              {
+                "name": "Kitchen",
+                "x": 0,
+                "y": 15,
+                "w": 13,
+                "h": 6,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 6
+                  },
+                  {
+                    "side": "right",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 6,
+                "area": 78
+              },
+              {
+                "name": "Utility",
+                "x": 16,
+                "y": 15,
+                "w": 5,
+                "h": 6,
+                "breadth": 5,
+                "length": 6,
+                "area": 30
+              },
+              {
+                "name": "Corridor",
+                "x": 13,
+                "y": 21,
+                "w": 3,
+                "h": 18,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 1
+                  },
+                  {
+                    "side": "left",
+                    "offset": 3
+                  },
+                  {
+                    "side": "left",
+                    "offset": 10
+                  },
+                  {
+                    "side": "right",
+                    "offset": 3
+                  },
+                  {
+                    "side": "right",
+                    "offset": 10
+                  },
+                  {
+                    "side": "left",
+                    "offset": 15
+                  }
+                ],
+                "breadth": 3,
+                "length": 18,
+                "area": 54
+              },
+              {
+                "name": "Bedroom1",
+                "x": 0,
+                "y": 21,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Bedroom2",
+                "x": 0,
+                "y": 28,
+                "w": 13,
+                "h": 6,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 6,
+                "area": 78
+              },
+              {
+                "name": "Bedroom3",
+                "x": 16,
+                "y": 21,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Bedroom4",
+                "x": 16,
+                "y": 28,
+                "w": 13,
+                "h": 6,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 6,
+                "area": 78
+              },
+              {
+                "name": "Bathroom",
+                "x": 0,
+                "y": 34,
+                "w": 13,
+                "h": 5,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 2
+                  }
+                ],
+                "breadth": 13,
+                "length": 5,
+                "area": 65
+              },
+              {
+                "name": "ExtraRoom",
+                "x": 21,
+                "y": 15,
+                "w": 8,
+                "h": 6,
+                "breadth": 8,
+                "length": 6,
+                "area": 48
+              }
+            ],
+            "doors": [
+              {
+                "between": [
+                  "Living",
+                  "Dining"
+                ]
+              },
+              {
+                "between": [
+                  "Living",
+                  "Kitchen"
+                ]
+              },
+              {
+                "between": [
+                  "Living",
+                  "Stair"
+                ]
+              },
+              {
+                "between": [
+                  "Dining",
+                  "Kitchen"
+                ]
+              },
+              {
+                "between": [
+                  "Kitchen",
+                  "Stair"
+                ]
+              },
+              {
+                "between": [
+                  "Stair",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom1"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom2"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom3"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom4"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bathroom"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "ExtraRoom"
+                ]
+              }
+            ],
+            "requestedRooms": {
+              "living": true,
+              "kitchen": true,
+              "bedroom": 4,
+              "bathroom": 1,
+              "balcony": 0,
+              "walkInCloset": false,
+              "extraRoom": false
+            }
+          },
+          {
+            "name": "First",
+            "rooms": [
+              {
+                "name": "Balcony",
+                "x": 0,
+                "y": 0,
+                "w": 29,
+                "h": 3,
+                "breadth": 29,
+                "length": 3,
+                "area": 87
+              },
+              {
+                "name": "Stair",
+                "x": 13,
+                "y": 3,
+                "w": 3,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 3
+                  },
+                  {
+                    "side": "right",
+                    "offset": 3
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 1
+                  }
+                ],
+                "breadth": 3,
+                "length": 7,
+                "area": 21
+              },
+              {
+                "name": "Landing",
+                "x": 0,
+                "y": 3,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Landing2",
+                "x": 16,
+                "y": 3,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Corridor",
+                "x": 13,
+                "y": 10,
+                "w": 3,
+                "h": 29,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 1
+                  },
+                  {
+                    "side": "left",
+                    "offset": 6
+                  },
+                  {
+                    "side": "left",
+                    "offset": 18
+                  },
+                  {
+                    "side": "right",
+                    "offset": 12
+                  },
+                  {
+                    "side": "left",
+                    "offset": 26
+                  }
+                ],
+                "breadth": 3,
+                "length": 29,
+                "area": 87
+              },
+              {
+                "name": "Bedroom1",
+                "x": 0,
+                "y": 10,
+                "w": 13,
+                "h": 12,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 6
+                  }
+                ],
+                "breadth": 13,
+                "length": 12,
+                "area": 156
+              },
+              {
+                "name": "Bedroom2",
+                "x": 0,
+                "y": 22,
+                "w": 13,
+                "h": 12,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 6
+                  }
+                ],
+                "breadth": 13,
+                "length": 12,
+                "area": 156
+              },
+              {
+                "name": "Bedroom3",
+                "x": 16,
+                "y": 10,
+                "w": 13,
+                "h": 24,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 12
+                  }
+                ],
+                "breadth": 13,
+                "length": 24,
+                "area": 312
+              },
+              {
+                "name": "Bathroom",
+                "x": 0,
+                "y": 34,
+                "w": 13,
+                "h": 5,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 2
+                  }
+                ],
+                "breadth": 13,
+                "length": 5,
+                "area": 65
+              }
+            ],
+            "doors": [
+              {
+                "between": [
+                  "Stair",
+                  "Landing"
+                ]
+              },
+              {
+                "between": [
+                  "Stair",
+                  "Landing2"
+                ]
+              },
+              {
+                "between": [
+                  "Stair",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Landing",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Landing2",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom1"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom2"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom3"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bathroom"
+                ]
+              }
+            ],
+            "requestedRooms": {
+              "living": false,
+              "kitchen": false,
+              "bedroom": 3,
+              "bathroom": 1,
+              "balcony": 1,
+              "walkInCloset": false,
+              "extraRoom": false
+            }
+          }
+        ],
+        "totalArea": 2135,
+        "boundingWidth": 29,
+        "boundingHeight": 39
+      },
+      "createdAt": "2026-04-13T16:54:29.758Z"
+    },
+    "7b84e36953ead1842697": {
+      "id": "7b84e36953ead1842697",
+      "userId": "demo-arjun-001",
+      "name": "30×40 Plot",
+      "tag": "Duplex",
+      "plot": {
+        "w": 30,
+        "h": 40
+      },
+      "floors": 2,
+      "score": 95,
+      "layout": {
+        "grid": {
+          "cellSize": 1,
+          "cols": 29,
+          "rows": 39,
+          "frontSetback": 5,
+          "usableRows": 34,
+          "wallThickness": 0.5,
+          "plotWidth": 30,
+          "plotHeight": 40
+        },
+        "floors": [
+          {
+            "name": "Ground",
+            "rooms": [
+              {
+                "name": "Parking",
+                "x": 6,
+                "y": 0,
+                "w": 16,
+                "h": 5,
+                "breadth": 16,
+                "length": 5,
+                "area": 80
+              },
+              {
+                "name": "Gate",
+                "x": 12,
+                "y": 0,
+                "w": 3,
+                "h": 1,
+                "breadth": 3,
+                "length": 1,
+                "area": 3
+              },
+              {
+                "name": "Garage",
+                "x": 0,
+                "y": 0,
+                "w": 6,
+                "h": 5,
+                "breadth": 6,
+                "length": 5,
+                "area": 30
+              },
+              {
+                "name": "Garage2",
+                "x": 22,
+                "y": 0,
+                "w": 7,
+                "h": 5,
+                "breadth": 7,
+                "length": 5,
+                "area": 35
+              },
+              {
+                "name": "Living",
+                "x": 0,
+                "y": 5,
+                "w": 17,
+                "h": 10,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 5
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 6
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 14
+                  }
+                ],
+                "breadth": 17,
+                "length": 10,
+                "area": 170
+              },
+              {
+                "name": "Dining",
+                "x": 17,
+                "y": 5,
+                "w": 12,
+                "h": 10,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 5
+                  }
+                ],
+                "breadth": 12,
+                "length": 10,
+                "area": 120
+              },
+              {
+                "name": "Stair",
+                "x": 13,
+                "y": 15,
+                "w": 3,
+                "h": 6,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 1
+                  },
+                  {
+                    "side": "left",
+                    "offset": 3
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 1
+                  }
+                ],
+                "breadth": 3,
+                "length": 6,
+                "area": 18
+              },
+              {
+                "name": "Kitchen",
+                "x": 0,
+                "y": 15,
+                "w": 13,
+                "h": 6,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 6
+                  },
+                  {
+                    "side": "right",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 6,
+                "area": 78
+              },
+              {
+                "name": "Utility",
+                "x": 16,
+                "y": 15,
+                "w": 5,
+                "h": 6,
+                "breadth": 5,
+                "length": 6,
+                "area": 30
+              },
+              {
+                "name": "Corridor",
+                "x": 13,
+                "y": 21,
+                "w": 3,
+                "h": 18,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 1
+                  },
+                  {
+                    "side": "left",
+                    "offset": 3
+                  },
+                  {
+                    "side": "left",
+                    "offset": 10
+                  },
+                  {
+                    "side": "right",
+                    "offset": 3
+                  },
+                  {
+                    "side": "right",
+                    "offset": 10
+                  },
+                  {
+                    "side": "left",
+                    "offset": 15
+                  }
+                ],
+                "breadth": 3,
+                "length": 18,
+                "area": 54
+              },
+              {
+                "name": "Bedroom1",
+                "x": 0,
+                "y": 21,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Bedroom2",
+                "x": 0,
+                "y": 28,
+                "w": 13,
+                "h": 6,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 6,
+                "area": 78
+              },
+              {
+                "name": "Bedroom3",
+                "x": 16,
+                "y": 21,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Bedroom4",
+                "x": 16,
+                "y": 28,
+                "w": 13,
+                "h": 6,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 6,
+                "area": 78
+              },
+              {
+                "name": "Bathroom",
+                "x": 0,
+                "y": 34,
+                "w": 13,
+                "h": 5,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 2
+                  }
+                ],
+                "breadth": 13,
+                "length": 5,
+                "area": 65
+              },
+              {
+                "name": "ExtraRoom",
+                "x": 21,
+                "y": 15,
+                "w": 8,
+                "h": 6,
+                "breadth": 8,
+                "length": 6,
+                "area": 48
+              }
+            ],
+            "doors": [
+              {
+                "between": [
+                  "Living",
+                  "Dining"
+                ]
+              },
+              {
+                "between": [
+                  "Living",
+                  "Kitchen"
+                ]
+              },
+              {
+                "between": [
+                  "Living",
+                  "Stair"
+                ]
+              },
+              {
+                "between": [
+                  "Dining",
+                  "Kitchen"
+                ]
+              },
+              {
+                "between": [
+                  "Kitchen",
+                  "Stair"
+                ]
+              },
+              {
+                "between": [
+                  "Stair",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom1"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom2"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom3"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom4"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bathroom"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "ExtraRoom"
+                ]
+              }
+            ],
+            "requestedRooms": {
+              "living": true,
+              "kitchen": true,
+              "bedroom": 4,
+              "bathroom": 1,
+              "balcony": 0,
+              "walkInCloset": false,
+              "extraRoom": false
+            }
+          },
+          {
+            "name": "First",
+            "rooms": [
+              {
+                "name": "Balcony",
+                "x": 0,
+                "y": 0,
+                "w": 29,
+                "h": 3,
+                "breadth": 29,
+                "length": 3,
+                "area": 87
+              },
+              {
+                "name": "Stair",
+                "x": 13,
+                "y": 3,
+                "w": 3,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 3
+                  },
+                  {
+                    "side": "right",
+                    "offset": 3
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 1
+                  }
+                ],
+                "breadth": 3,
+                "length": 7,
+                "area": 21
+              },
+              {
+                "name": "Landing",
+                "x": 0,
+                "y": 3,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Landing2",
+                "x": 16,
+                "y": 3,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Corridor",
+                "x": 13,
+                "y": 10,
+                "w": 3,
+                "h": 29,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 1
+                  },
+                  {
+                    "side": "left",
+                    "offset": 6
+                  },
+                  {
+                    "side": "left",
+                    "offset": 18
+                  },
+                  {
+                    "side": "right",
+                    "offset": 6
+                  },
+                  {
+                    "side": "right",
+                    "offset": 18
+                  },
+                  {
+                    "side": "right",
+                    "offset": 26
+                  },
+                  {
+                    "side": "left",
+                    "offset": 26
+                  }
+                ],
+                "breadth": 3,
+                "length": 29,
+                "area": 87
+              },
+              {
+                "name": "Bedroom1",
+                "x": 0,
+                "y": 10,
+                "w": 13,
+                "h": 12,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 6
+                  }
+                ],
+                "breadth": 13,
+                "length": 12,
+                "area": 156
+              },
+              {
+                "name": "Bedroom2",
+                "x": 0,
+                "y": 22,
+                "w": 13,
+                "h": 12,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 6
+                  }
+                ],
+                "breadth": 13,
+                "length": 12,
+                "area": 156
+              },
+              {
+                "name": "Bedroom3",
+                "x": 16,
+                "y": 10,
+                "w": 13,
+                "h": 12,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 6
+                  }
+                ],
+                "breadth": 13,
+                "length": 12,
+                "area": 156
+              },
+              {
+                "name": "Bedroom4",
+                "x": 16,
+                "y": 22,
+                "w": 13,
+                "h": 12,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 6
+                  }
+                ],
+                "breadth": 13,
+                "length": 12,
+                "area": 156
+              },
+              {
+                "name": "Bathroom",
+                "x": 0,
+                "y": 34,
+                "w": 6,
+                "h": 5,
+                "breadth": 6,
+                "length": 5,
+                "area": 30
+              },
+              {
+                "name": "Bathroom3",
+                "x": 6,
+                "y": 34,
+                "w": 7,
+                "h": 5,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 2
+                  }
+                ],
+                "breadth": 7,
+                "length": 5,
+                "area": 35
+              },
+              {
+                "name": "Bathroom2",
+                "x": 16,
+                "y": 34,
+                "w": 13,
+                "h": 5,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 2
+                  }
+                ],
+                "breadth": 13,
+                "length": 5,
+                "area": 65
+              }
+            ],
+            "doors": [
+              {
+                "between": [
+                  "Stair",
+                  "Landing"
+                ]
+              },
+              {
+                "between": [
+                  "Stair",
+                  "Landing2"
+                ]
+              },
+              {
+                "between": [
+                  "Stair",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Landing",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Landing2",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom1"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom2"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom3"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom4"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bathroom"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bathroom2"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bathroom3"
+                ]
+              }
+            ],
+            "requestedRooms": {
+              "living": false,
+              "kitchen": false,
+              "bedroom": 4,
+              "bathroom": 3,
+              "balcony": 1,
+              "walkInCloset": false,
+              "extraRoom": false
+            }
+          }
+        ],
+        "totalArea": 2200,
+        "boundingWidth": 29,
+        "boundingHeight": 39
+      },
+      "createdAt": "2026-04-13T16:58:37.080Z"
+    },
+    "d369d086c83178687cfa": {
+      "id": "d369d086c83178687cfa",
+      "userId": "demo-arjun-001",
+      "name": "30×40 Plot",
+      "tag": "Duplex",
+      "plot": {
+        "w": 30,
+        "h": 40
+      },
+      "floors": 2,
+      "score": 94,
+      "layout": {
+        "grid": {
+          "cellSize": 1,
+          "cols": 29,
+          "rows": 39,
+          "frontSetback": 5,
+          "usableRows": 34,
+          "wallThickness": 0.5,
+          "plotWidth": 30,
+          "plotHeight": 40
+        },
+        "floors": [
+          {
+            "name": "Ground",
+            "rooms": [
+              {
+                "name": "Parking",
+                "x": 6,
+                "y": 0,
+                "w": 16,
+                "h": 5,
+                "breadth": 16,
+                "length": 5,
+                "area": 80
+              },
+              {
+                "name": "Gate",
+                "x": 12,
+                "y": 0,
+                "w": 3,
+                "h": 1,
+                "breadth": 3,
+                "length": 1,
+                "area": 3
+              },
+              {
+                "name": "Garage",
+                "x": 0,
+                "y": 0,
+                "w": 6,
+                "h": 5,
+                "breadth": 6,
+                "length": 5,
+                "area": 30
+              },
+              {
+                "name": "Garage2",
+                "x": 22,
+                "y": 0,
+                "w": 7,
+                "h": 5,
+                "breadth": 7,
+                "length": 5,
+                "area": 35
+              },
+              {
+                "name": "Living",
+                "x": 0,
+                "y": 5,
+                "w": 17,
+                "h": 11,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 5
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 6
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 14
+                  },
+                  {
+                    "side": "top",
+                    "offset": 8
+                  }
+                ],
+                "breadth": 17,
+                "length": 11,
+                "area": 187
+              },
+              {
+                "name": "Dining",
+                "x": 17,
+                "y": 5,
+                "w": 12,
+                "h": 11,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 5
+                  }
+                ],
+                "breadth": 12,
+                "length": 11,
+                "area": 132
+              },
+              {
+                "name": "Stair",
+                "x": 13,
+                "y": 16,
+                "w": 3,
+                "h": 6,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 1
+                  },
+                  {
+                    "side": "left",
+                    "offset": 3
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 1
+                  }
+                ],
+                "breadth": 3,
+                "length": 6,
+                "area": 18
+              },
+              {
+                "name": "Kitchen",
+                "x": 0,
+                "y": 16,
+                "w": 13,
+                "h": 6,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 6
+                  },
+                  {
+                    "side": "right",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 6,
+                "area": 78
+              },
+              {
+                "name": "Utility",
+                "x": 16,
+                "y": 16,
+                "w": 5,
+                "h": 6,
+                "breadth": 5,
+                "length": 6,
+                "area": 30
+              },
+              {
+                "name": "Corridor",
+                "x": 13,
+                "y": 22,
+                "w": 3,
+                "h": 17,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 1
+                  },
+                  {
+                    "side": "left",
+                    "offset": 6
+                  },
+                  {
+                    "side": "right",
+                    "offset": 6
+                  },
+                  {
+                    "side": "left",
+                    "offset": 14
+                  }
+                ],
+                "breadth": 3,
+                "length": 17,
+                "area": 51
+              },
+              {
+                "name": "Bedroom1",
+                "x": 0,
+                "y": 22,
+                "w": 13,
+                "h": 12,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 6
+                  }
+                ],
+                "breadth": 13,
+                "length": 12,
+                "area": 156
+              },
+              {
+                "name": "Bedroom2",
+                "x": 16,
+                "y": 22,
+                "w": 13,
+                "h": 12,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 6
+                  }
+                ],
+                "breadth": 13,
+                "length": 12,
+                "area": 156
+              },
+              {
+                "name": "Bathroom",
+                "x": 0,
+                "y": 34,
+                "w": 13,
+                "h": 5,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 2
+                  }
+                ],
+                "breadth": 13,
+                "length": 5,
+                "area": 65
+              },
+              {
+                "name": "ExtraRoom",
+                "x": 21,
+                "y": 16,
+                "w": 8,
+                "h": 6,
+                "breadth": 8,
+                "length": 6,
+                "area": 48
+              }
+            ],
+            "doors": [
+              {
+                "between": [
+                  "Living",
+                  "Dining"
+                ]
+              },
+              {
+                "between": [
+                  "Living",
+                  "Kitchen"
+                ]
+              },
+              {
+                "between": [
+                  "Living",
+                  "Stair"
+                ]
+              },
+              {
+                "between": [
+                  "Dining",
+                  "Kitchen"
+                ]
+              },
+              {
+                "between": [
+                  "Kitchen",
+                  "Stair"
+                ]
+              },
+              {
+                "between": [
+                  "Stair",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom1"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom2"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bathroom"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "ExtraRoom"
+                ]
+              }
+            ],
+            "requestedRooms": {
+              "living": true,
+              "kitchen": true,
+              "bedroom": 2,
+              "bathroom": 1,
+              "balcony": 0,
+              "walkInCloset": false,
+              "extraRoom": false
+            }
+          },
+          {
+            "name": "First",
+            "rooms": [
+              {
+                "name": "Balcony",
+                "x": 0,
+                "y": 0,
+                "w": 29,
+                "h": 3,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 14
+                  }
+                ],
+                "breadth": 29,
+                "length": 3,
+                "area": 87
+              },
+              {
+                "name": "Stair",
+                "x": 13,
+                "y": 3,
+                "w": 3,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 3
+                  },
+                  {
+                    "side": "right",
+                    "offset": 3
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 1
+                  }
+                ],
+                "breadth": 3,
+                "length": 7,
+                "area": 21
+              },
+              {
+                "name": "Landing",
+                "x": 0,
+                "y": 3,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Landing2",
+                "x": 16,
+                "y": 3,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Corridor",
+                "x": 13,
+                "y": 10,
+                "w": 3,
+                "h": 29,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 1
+                  },
+                  {
+                    "side": "left",
+                    "offset": 6
+                  },
+                  {
+                    "side": "left",
+                    "offset": 18
+                  },
+                  {
+                    "side": "right",
+                    "offset": 12
+                  },
+                  {
+                    "side": "left",
+                    "offset": 26
+                  }
+                ],
+                "breadth": 3,
+                "length": 29,
+                "area": 87
+              },
+              {
+                "name": "Bedroom1",
+                "x": 0,
+                "y": 10,
+                "w": 13,
+                "h": 12,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 6
+                  }
+                ],
+                "breadth": 13,
+                "length": 12,
+                "area": 156
+              },
+              {
+                "name": "Bedroom2",
+                "x": 0,
+                "y": 22,
+                "w": 13,
+                "h": 12,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 6
+                  }
+                ],
+                "breadth": 13,
+                "length": 12,
+                "area": 156
+              },
+              {
+                "name": "Bedroom3",
+                "x": 16,
+                "y": 10,
+                "w": 13,
+                "h": 24,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 12
+                  }
+                ],
+                "breadth": 13,
+                "length": 24,
+                "area": 312
+              },
+              {
+                "name": "Bathroom",
+                "x": 0,
+                "y": 34,
+                "w": 13,
+                "h": 5,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 2
+                  }
+                ],
+                "breadth": 13,
+                "length": 5,
+                "area": 65
+              }
+            ],
+            "doors": [
+              {
+                "between": [
+                  "Stair",
+                  "Landing"
+                ]
+              },
+              {
+                "between": [
+                  "Stair",
+                  "Landing2"
+                ]
+              },
+              {
+                "between": [
+                  "Stair",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Landing",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Landing2",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom1"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom2"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom3"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bathroom"
+                ]
+              }
+            ],
+            "requestedRooms": {
+              "living": false,
+              "kitchen": false,
+              "bedroom": 3,
+              "bathroom": 1,
+              "balcony": 1,
+              "walkInCloset": false,
+              "extraRoom": false
+            }
+          }
+        ],
+        "totalArea": 2135,
+        "boundingWidth": 29,
+        "boundingHeight": 39
+      },
+      "createdAt": "2026-04-13T17:00:17.608Z"
+    },
+    "63fe032e00e402ba7bee": {
+      "id": "63fe032e00e402ba7bee",
+      "userId": "demo-arjun-001",
+      "name": "30×40 Plot",
+      "tag": "Duplex",
+      "plot": {
+        "w": 30,
+        "h": 40
+      },
+      "floors": 2,
+      "score": 96,
+      "layout": {
+        "grid": {
+          "cellSize": 1,
+          "cols": 29,
+          "rows": 39,
+          "frontSetback": 5,
+          "usableRows": 34,
+          "wallThickness": 0.5,
+          "plotWidth": 30,
+          "plotHeight": 40
+        },
+        "floors": [
+          {
+            "name": "Ground",
+            "rooms": [
+              {
+                "name": "Parking",
+                "x": 6,
+                "y": 0,
+                "w": 16,
+                "h": 5,
+                "breadth": 16,
+                "length": 5,
+                "area": 80
+              },
+              {
+                "name": "Gate",
+                "x": 12,
+                "y": 0,
+                "w": 3,
+                "h": 1,
+                "breadth": 3,
+                "length": 1,
+                "area": 3
+              },
+              {
+                "name": "Garage",
+                "x": 0,
+                "y": 0,
+                "w": 6,
+                "h": 5,
+                "breadth": 6,
+                "length": 5,
+                "area": 30
+              },
+              {
+                "name": "Garage2",
+                "x": 22,
+                "y": 0,
+                "w": 7,
+                "h": 5,
+                "breadth": 7,
+                "length": 5,
+                "area": 35
+              },
+              {
+                "name": "Living",
+                "x": 0,
+                "y": 5,
+                "w": 17,
+                "h": 10,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 5
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 6
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 14
+                  }
+                ],
+                "breadth": 17,
+                "length": 10,
+                "area": 170
+              },
+              {
+                "name": "Dining",
+                "x": 17,
+                "y": 5,
+                "w": 12,
+                "h": 10,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 5
+                  }
+                ],
+                "breadth": 12,
+                "length": 10,
+                "area": 120
+              },
+              {
+                "name": "Stair",
+                "x": 13,
+                "y": 15,
+                "w": 3,
+                "h": 6,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 1
+                  },
+                  {
+                    "side": "left",
+                    "offset": 3
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 1
+                  }
+                ],
+                "breadth": 3,
+                "length": 6,
+                "area": 18
+              },
+              {
+                "name": "Kitchen",
+                "x": 0,
+                "y": 15,
+                "w": 13,
+                "h": 6,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 6
+                  },
+                  {
+                    "side": "right",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 6,
+                "area": 78
+              },
+              {
+                "name": "Utility",
+                "x": 16,
+                "y": 15,
+                "w": 5,
+                "h": 6,
+                "breadth": 5,
+                "length": 6,
+                "area": 30
+              },
+              {
+                "name": "Corridor",
+                "x": 13,
+                "y": 21,
+                "w": 3,
+                "h": 18,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 1
+                  },
+                  {
+                    "side": "left",
+                    "offset": 3
+                  },
+                  {
+                    "side": "left",
+                    "offset": 10
+                  },
+                  {
+                    "side": "right",
+                    "offset": 3
+                  },
+                  {
+                    "side": "right",
+                    "offset": 10
+                  },
+                  {
+                    "side": "right",
+                    "offset": 15
+                  },
+                  {
+                    "side": "left",
+                    "offset": 15
+                  }
+                ],
+                "breadth": 3,
+                "length": 18,
+                "area": 54
+              },
+              {
+                "name": "Bedroom1",
+                "x": 0,
+                "y": 21,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Bedroom2",
+                "x": 0,
+                "y": 28,
+                "w": 13,
+                "h": 6,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 6,
+                "area": 78
+              },
+              {
+                "name": "Bedroom3",
+                "x": 16,
+                "y": 21,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Bedroom4",
+                "x": 16,
+                "y": 28,
+                "w": 13,
+                "h": 6,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 6,
+                "area": 78
+              },
+              {
+                "name": "Bathroom",
+                "x": 0,
+                "y": 34,
+                "w": 6,
+                "h": 5,
+                "breadth": 6,
+                "length": 5,
+                "area": 30
+              },
+              {
+                "name": "Bathroom3",
+                "x": 6,
+                "y": 34,
+                "w": 7,
+                "h": 5,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 2
+                  }
+                ],
+                "breadth": 7,
+                "length": 5,
+                "area": 35
+              },
+              {
+                "name": "Bathroom2",
+                "x": 16,
+                "y": 34,
+                "w": 13,
+                "h": 5,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 2
+                  }
+                ],
+                "breadth": 13,
+                "length": 5,
+                "area": 65
+              },
+              {
+                "name": "ExtraRoom",
+                "x": 21,
+                "y": 15,
+                "w": 8,
+                "h": 6,
+                "breadth": 8,
+                "length": 6,
+                "area": 48
+              }
+            ],
+            "doors": [
+              {
+                "between": [
+                  "Living",
+                  "Dining"
+                ]
+              },
+              {
+                "between": [
+                  "Living",
+                  "Kitchen"
+                ]
+              },
+              {
+                "between": [
+                  "Living",
+                  "Stair"
+                ]
+              },
+              {
+                "between": [
+                  "Dining",
+                  "Kitchen"
+                ]
+              },
+              {
+                "between": [
+                  "Kitchen",
+                  "Stair"
+                ]
+              },
+              {
+                "between": [
+                  "Stair",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom1"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom2"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom3"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom4"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bathroom"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bathroom2"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bathroom3"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "ExtraRoom"
+                ]
+              }
+            ],
+            "requestedRooms": {
+              "living": true,
+              "kitchen": true,
+              "bedroom": 4,
+              "bathroom": 3,
+              "balcony": 1,
+              "walkInCloset": false,
+              "extraRoom": false
+            }
+          },
+          {
+            "name": "First",
+            "rooms": [
+              {
+                "name": "Balcony",
+                "x": 0,
+                "y": 0,
+                "w": 29,
+                "h": 3,
+                "breadth": 29,
+                "length": 3,
+                "area": 87
+              },
+              {
+                "name": "Living",
+                "x": 0,
+                "y": 3,
+                "w": 17,
+                "h": 10,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 5
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 14
+                  }
+                ],
+                "breadth": 17,
+                "length": 10,
+                "area": 170
+              },
+              {
+                "name": "Dining",
+                "x": 17,
+                "y": 3,
+                "w": 12,
+                "h": 10,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 5
+                  }
+                ],
+                "breadth": 12,
+                "length": 10,
+                "area": 120
+              },
+              {
+                "name": "Stair",
+                "x": 13,
+                "y": 13,
+                "w": 3,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 1
+                  },
+                  {
+                    "side": "left",
+                    "offset": 3
+                  },
+                  {
+                    "side": "right",
+                    "offset": 3
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 1
+                  }
+                ],
+                "breadth": 3,
+                "length": 7,
+                "area": 21
+              },
+              {
+                "name": "Landing",
+                "x": 0,
+                "y": 13,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Landing2",
+                "x": 16,
+                "y": 13,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Corridor",
+                "x": 13,
+                "y": 20,
+                "w": 3,
+                "h": 19,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 1
+                  },
+                  {
+                    "side": "left",
+                    "offset": 3
+                  },
+                  {
+                    "side": "left",
+                    "offset": 10
+                  },
+                  {
+                    "side": "right",
+                    "offset": 3
+                  },
+                  {
+                    "side": "right",
+                    "offset": 10
+                  },
+                  {
+                    "side": "right",
+                    "offset": 16
+                  },
+                  {
+                    "side": "left",
+                    "offset": 16
+                  }
+                ],
+                "breadth": 3,
+                "length": 19,
+                "area": 57
+              },
+              {
+                "name": "Bedroom1",
+                "x": 0,
+                "y": 20,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Bedroom2",
+                "x": 0,
+                "y": 27,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Bedroom3",
+                "x": 16,
+                "y": 20,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Bedroom4",
+                "x": 16,
+                "y": 27,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Bathroom",
+                "x": 0,
+                "y": 34,
+                "w": 6,
+                "h": 5,
+                "breadth": 6,
+                "length": 5,
+                "area": 30
+              },
+              {
+                "name": "Bathroom3",
+                "x": 6,
+                "y": 34,
+                "w": 7,
+                "h": 5,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 2
+                  }
+                ],
+                "breadth": 7,
+                "length": 5,
+                "area": 35
+              },
+              {
+                "name": "Bathroom2",
+                "x": 16,
+                "y": 34,
+                "w": 13,
+                "h": 5,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 2
+                  }
+                ],
+                "breadth": 13,
+                "length": 5,
+                "area": 65
+              }
+            ],
+            "doors": [
+              {
+                "between": [
+                  "Living",
+                  "Dining"
+                ]
+              },
+              {
+                "between": [
+                  "Living",
+                  "Stair"
+                ]
+              },
+              {
+                "between": [
+                  "Stair",
+                  "Landing"
+                ]
+              },
+              {
+                "between": [
+                  "Stair",
+                  "Landing2"
+                ]
+              },
+              {
+                "between": [
+                  "Stair",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Landing",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Landing2",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom1"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom2"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom3"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom4"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bathroom"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bathroom2"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bathroom3"
+                ]
+              }
+            ],
+            "requestedRooms": {
+              "living": true,
+              "kitchen": false,
+              "bedroom": 4,
+              "bathroom": 3,
+              "balcony": 1,
+              "walkInCloset": false,
+              "extraRoom": false
+            }
+          }
+        ],
+        "totalArea": 2265,
+        "boundingWidth": 29,
+        "boundingHeight": 39
+      },
+      "createdAt": "2026-04-13T19:57:01.259Z"
+    },
+    "1304c8274be1dba21976": {
+      "id": "1304c8274be1dba21976",
+      "userId": "demo-arjun-001",
+      "name": "30×40 Plot",
+      "tag": "Duplex",
+      "plot": {
+        "w": 30,
+        "h": 40
+      },
+      "floors": 2,
+      "score": 94,
+      "layout": {
+        "grid": {
+          "cellSize": 1,
+          "cols": 29,
+          "rows": 39,
+          "frontSetback": 5,
+          "usableRows": 34,
+          "wallThickness": 0.5,
+          "plotWidth": 30,
+          "plotHeight": 40
+        },
+        "floors": [
+          {
+            "name": "Ground",
+            "rooms": [
+              {
+                "name": "Parking",
+                "x": 6,
+                "y": 0,
+                "w": 16,
+                "h": 5,
+                "breadth": 16,
+                "length": 5,
+                "area": 80
+              },
+              {
+                "name": "Gate",
+                "x": 12,
+                "y": 0,
+                "w": 3,
+                "h": 1,
+                "breadth": 3,
+                "length": 1,
+                "area": 3
+              },
+              {
+                "name": "Garage",
+                "x": 0,
+                "y": 0,
+                "w": 6,
+                "h": 5,
+                "breadth": 6,
+                "length": 5,
+                "area": 30
+              },
+              {
+                "name": "Garage2",
+                "x": 22,
+                "y": 0,
+                "w": 7,
+                "h": 5,
+                "breadth": 7,
+                "length": 5,
+                "area": 35
+              },
+              {
+                "name": "Living",
+                "x": 0,
+                "y": 5,
+                "w": 17,
+                "h": 10,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 5
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 6
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 14
+                  },
+                  {
+                    "side": "top",
+                    "offset": 8
+                  }
+                ],
+                "breadth": 17,
+                "length": 10,
+                "area": 170
+              },
+              {
+                "name": "Dining",
+                "x": 17,
+                "y": 5,
+                "w": 12,
+                "h": 10,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 5
+                  }
+                ],
+                "breadth": 12,
+                "length": 10,
+                "area": 120
+              },
+              {
+                "name": "Stair",
+                "x": 13,
+                "y": 15,
+                "w": 3,
+                "h": 6,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 1
+                  },
+                  {
+                    "side": "left",
+                    "offset": 3
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 1
+                  }
+                ],
+                "breadth": 3,
+                "length": 6,
+                "area": 18
+              },
+              {
+                "name": "Kitchen",
+                "x": 0,
+                "y": 15,
+                "w": 13,
+                "h": 6,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 6
+                  },
+                  {
+                    "side": "right",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 6,
+                "area": 78
+              },
+              {
+                "name": "Utility",
+                "x": 16,
+                "y": 15,
+                "w": 5,
+                "h": 6,
+                "breadth": 5,
+                "length": 6,
+                "area": 30
+              },
+              {
+                "name": "Corridor",
+                "x": 13,
+                "y": 21,
+                "w": 3,
+                "h": 18,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 1
+                  },
+                  {
+                    "side": "left",
+                    "offset": 3
+                  },
+                  {
+                    "side": "left",
+                    "offset": 10
+                  },
+                  {
+                    "side": "right",
+                    "offset": 3
+                  },
+                  {
+                    "side": "right",
+                    "offset": 10
+                  },
+                  {
+                    "side": "left",
+                    "offset": 15
+                  }
+                ],
+                "breadth": 3,
+                "length": 18,
+                "area": 54
+              },
+              {
+                "name": "Bedroom1",
+                "x": 0,
+                "y": 21,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Bedroom2",
+                "x": 0,
+                "y": 28,
+                "w": 13,
+                "h": 6,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 6,
+                "area": 78
+              },
+              {
+                "name": "Bedroom3",
+                "x": 16,
+                "y": 21,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Bedroom4",
+                "x": 16,
+                "y": 28,
+                "w": 13,
+                "h": 6,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 6,
+                "area": 78
+              },
+              {
+                "name": "Bathroom",
+                "x": 0,
+                "y": 34,
+                "w": 13,
+                "h": 5,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 2
+                  }
+                ],
+                "breadth": 13,
+                "length": 5,
+                "area": 65
+              },
+              {
+                "name": "ExtraRoom",
+                "x": 21,
+                "y": 15,
+                "w": 8,
+                "h": 6,
+                "breadth": 8,
+                "length": 6,
+                "area": 48
+              }
+            ],
+            "doors": [
+              {
+                "between": [
+                  "Living",
+                  "Dining"
+                ]
+              },
+              {
+                "between": [
+                  "Living",
+                  "Kitchen"
+                ]
+              },
+              {
+                "between": [
+                  "Living",
+                  "Stair"
+                ]
+              },
+              {
+                "between": [
+                  "Dining",
+                  "Kitchen"
+                ]
+              },
+              {
+                "between": [
+                  "Kitchen",
+                  "Stair"
+                ]
+              },
+              {
+                "between": [
+                  "Stair",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom1"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom2"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom3"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom4"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bathroom"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "ExtraRoom"
+                ]
+              }
+            ],
+            "requestedRooms": {
+              "living": true,
+              "kitchen": true,
+              "bedroom": 4,
+              "bathroom": 1,
+              "balcony": 0,
+              "walkInCloset": false,
+              "extraRoom": false
+            }
+          },
+          {
+            "name": "First",
+            "rooms": [
+              {
+                "name": "Balcony",
+                "x": 0,
+                "y": 0,
+                "w": 29,
+                "h": 3,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 14
+                  }
+                ],
+                "breadth": 29,
+                "length": 3,
+                "area": 87
+              },
+              {
+                "name": "Stair",
+                "x": 13,
+                "y": 3,
+                "w": 3,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 3
+                  },
+                  {
+                    "side": "right",
+                    "offset": 3
+                  },
+                  {
+                    "side": "bottom",
+                    "offset": 1
+                  }
+                ],
+                "breadth": 3,
+                "length": 7,
+                "area": 21
+              },
+              {
+                "name": "Landing",
+                "x": 0,
+                "y": 3,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Landing2",
+                "x": 16,
+                "y": 3,
+                "w": 13,
+                "h": 7,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 3
+                  }
+                ],
+                "breadth": 13,
+                "length": 7,
+                "area": 91
+              },
+              {
+                "name": "Corridor",
+                "x": 13,
+                "y": 10,
+                "w": 3,
+                "h": 29,
+                "doors": [
+                  {
+                    "side": "top",
+                    "offset": 1
+                  },
+                  {
+                    "side": "left",
+                    "offset": 6
+                  },
+                  {
+                    "side": "left",
+                    "offset": 18
+                  },
+                  {
+                    "side": "right",
+                    "offset": 12
+                  },
+                  {
+                    "side": "left",
+                    "offset": 26
+                  }
+                ],
+                "breadth": 3,
+                "length": 29,
+                "area": 87
+              },
+              {
+                "name": "Bedroom1",
+                "x": 0,
+                "y": 10,
+                "w": 13,
+                "h": 12,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 6
+                  }
+                ],
+                "breadth": 13,
+                "length": 12,
+                "area": 156
+              },
+              {
+                "name": "Bedroom2",
+                "x": 0,
+                "y": 22,
+                "w": 13,
+                "h": 12,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 6
+                  }
+                ],
+                "breadth": 13,
+                "length": 12,
+                "area": 156
+              },
+              {
+                "name": "Bedroom3",
+                "x": 16,
+                "y": 10,
+                "w": 13,
+                "h": 24,
+                "doors": [
+                  {
+                    "side": "left",
+                    "offset": 12
+                  }
+                ],
+                "breadth": 13,
+                "length": 24,
+                "area": 312
+              },
+              {
+                "name": "Bathroom",
+                "x": 0,
+                "y": 34,
+                "w": 13,
+                "h": 5,
+                "doors": [
+                  {
+                    "side": "right",
+                    "offset": 2
+                  }
+                ],
+                "breadth": 13,
+                "length": 5,
+                "area": 65
+              }
+            ],
+            "doors": [
+              {
+                "between": [
+                  "Stair",
+                  "Landing"
+                ]
+              },
+              {
+                "between": [
+                  "Stair",
+                  "Landing2"
+                ]
+              },
+              {
+                "between": [
+                  "Stair",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Landing",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Landing2",
+                  "Corridor"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom1"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom2"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bedroom3"
+                ]
+              },
+              {
+                "between": [
+                  "Corridor",
+                  "Bathroom"
+                ]
+              }
+            ],
+            "requestedRooms": {
+              "living": false,
+              "kitchen": false,
+              "bedroom": 3,
+              "bathroom": 1,
+              "balcony": 1,
+              "walkInCloset": false,
+              "extraRoom": false
+            }
+          }
+        ],
+        "totalArea": 2135,
+        "boundingWidth": 29,
+        "boundingHeight": 39
+      },
+      "createdAt": "2026-04-14T14:48:50.327Z"
+    }
+  }
+}

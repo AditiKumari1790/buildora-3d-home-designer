@@ -1,72 +1,60 @@
-/**
- * engine/floorGenerator.js
- *
- * Orchestrates the full pipeline for one floor:
- *
- *   calculateZones (with bedroom count so private zone is sized correctly)
- *       ↓
- *   placeRooms  →  { rooms[], doors[] }
- *       ↓
- *   validateLayout
- *       ↓
- *   addDoors (geometry-derived physical door positions)
- *       ↓
- *   attach real-world dimensions (breadth, length, area)
- *       ↓
- *   return Floor
- */
-
-const calculateZones = require('./zones')
 const placeRooms     = require('./rooms')
 const addDoors       = require('./doors')
 const validateLayout = require('./validation')
 
-/**
- * @param {import('./grid').Grid}        grid
- * @param {import('./zones').FloorInput} floorData
- * @param {import('./rooms').OpenSides}  openSides
- * @param {Floor|null}                   previousFloor
- * @param {string}                       stairPosition
- * @returns {Floor}
- */
-function generateFloor(grid, floorData, openSides, previousFloor, stairPosition) {
-
-  const bedroomCount = floorData.rooms.bedroom || 0
-
-  // Zones are sized to guarantee enough private depth for all bedrooms
-  const zones = calculateZones(grid, floorData.name, bedroomCount)
-
-  const { rooms, doors } = placeRooms(
-    grid, zones, floorData, openSides, previousFloor, stairPosition
-  )
-
-  validateLayout(rooms)
-
-  addDoors(rooms, doors, grid, openSides)
-
-  const roomsWithUnits = rooms.map(room => ({
-    ...room,
-    breadth: room.w * grid.cellSize,
-    length:  room.h * grid.cellSize,
-    area:    room.w * room.h * grid.cellSize * grid.cellSize
-  }))
-
-  return {
-    name:  floorData.name,
-    rooms: roomsWithUnits,
-    doors
+// FIX #14: Added floor name to error context for better debugging
+function generateFloor(grid, floorData, openSides, previousFloor, stairPosition, floorIndex) {
+  if (!grid || typeof grid.cellSize !== 'number') {
+    throw new Error('Invalid grid')
+  }
+  
+  let result
+  try {
+    // Pass floorIndex to placeRooms for proper ground floor detection
+    result = placeRooms(grid, floorData, openSides, previousFloor, stairPosition, floorIndex)
+  } catch (err) {
+    // FIX #14: Include floor name in error message
+    throw new Error(`placeRooms failed on ${floorData.name} floor: ${err.message}`)
+  }
+  
+  if (!result || !Array.isArray(result.rooms)) {
+    throw new Error(`Invalid output from placeRooms on ${floorData.name} floor`)
+  }
+  
+  let { rooms, doors } = result
+  if (!Array.isArray(doors)) doors = []
+  
+  try {
+    // FIX #6: validateLayout now logs warnings automatically
+    validateLayout(rooms)
+  } catch (err) {
+    throw new Error(`Invalid layout on ${floorData.name} floor: ${err.message}`)
+  }
+  
+  try {
+    addDoors(rooms, doors, grid, openSides)
+  } catch (err) {
+    console.warn(`Door placement warning on ${floorData.name}:`, err.message)
+    doors = []
+  }
+  
+  const roomsWithUnits = rooms.map(room => {
+    if (typeof room.w !== 'number' || typeof room.h !== 'number') {
+      throw new Error(`Invalid room dimensions for ${room.name} on ${floorData.name} floor`)
+    }
+    const breadth = room.w * grid.cellSize
+    const length  = room.h * grid.cellSize
+    const area    = breadth * length
+    return { ...room, breadth, length, area }
+  })
+  
+  return { 
+    name: floorData.name, 
+    rooms: roomsWithUnits, 
+    doors,
+    // Store requested rooms for scoring
+    requestedRooms: floorData.rooms
   }
 }
 
 module.exports = generateFloor
-
-/**
- * @typedef {Object} FloorInput
- * @property {string} name
- * @property {{ living?: boolean, kitchen?: boolean, bedroom?: number, bathroom?: number, balcony?: number }} rooms
- *
- * @typedef {Object} Floor
- * @property {string}  name
- * @property {import('./rooms').Room[]} rooms
- * @property {import('./rooms').Door[]} doors
- */

@@ -4,7 +4,7 @@ const helmet    = require('helmet')
 const rateLimit = require('express-rate-limit')
 const crypto    = require('crypto')
 const path      = require('path')
-const { generateHouseLayout, scoreLayout, optimizeLayout } = require('./index')
+const { generateHouseLayout, scoreLayout, scoreLayoutFull, optimizeLayout } = require('./index')
 
 const app = express()
 app.use(helmet({ contentSecurityPolicy: false }))
@@ -25,7 +25,53 @@ const JWT_SECRET = process.env.JWT_SECRET || 'layout-engine-dev-secret-CHANGE-IN
 const TOKEN_TTL  = 7 * 24 * 60 * 60 * 1000
 const CACHE_TTL  = 60 * 60 * 1000
 
-const db = { users: new Map(), designs: new Map(), layoutCache: new Map() }
+// ── FILE-BASED PERSISTENT STORAGE ───────────────────────────────────
+const fs      = require('fs')
+const DB_FILE = path.join(__dirname, 'db.json')
+
+function loadDB() {
+  try {
+    if (fs.existsSync(DB_FILE)) {
+      const raw  = fs.readFileSync(DB_FILE, 'utf8')
+      const json = JSON.parse(raw)
+      return {
+        users:       new Map(Object.entries(json.users   || {})),
+        designs:     new Map(Object.entries(json.designs || {})),
+        layoutCache: new Map()   // cache is always in-memory only
+      }
+    }
+  } catch (e) {
+    console.warn('⚠️  Could not load db.json, starting fresh:', e.message)
+  }
+  return { users: new Map(), designs: new Map(), layoutCache: new Map() }
+}
+
+function saveDB() {
+  try {
+    const json = {
+      users:   Object.fromEntries(db.users),
+      designs: Object.fromEntries(db.designs)
+      // layoutCache intentionally excluded — it's ephemeral
+    }
+    fs.writeFileSync(DB_FILE, JSON.stringify(json, null, 2), 'utf8')
+  } catch (e) {
+    console.error('❌  Failed to save db.json:', e.message)
+  }
+}
+
+const db = loadDB()
+console.log(`💾  DB loaded — ${db.users.size} users, ${db.designs.size} designs`)
+
+// Auto-save every 60 seconds as a safety net
+setInterval(saveDB, 60 * 1000)
+
+// Sweep expired cache entries every 30 minutes so memory doesn't grow forever
+setInterval(() => {
+  const now = Date.now()
+  for (const [key, hit] of db.layoutCache.entries()) {
+    if (now - hit.ts > CACHE_TTL) db.layoutCache.delete(key)
+  }
+}, 30 * 60 * 1000)
 
 const uid    = () => crypto.randomBytes(10).toString('hex')
 const hashPw = (pw) => crypto.createHmac('sha256', JWT_SECRET).update(pw).digest('hex')
@@ -47,7 +93,11 @@ const verifyToken = (token) => {
     return userId
   } catch { return null }
 }
-const cacheKey = (obj) => crypto.createHash('md5').update(JSON.stringify(obj)).digest('hex')
+const cacheKey = (obj) => {
+  // Sort keys so {front:true,back:false} and {back:false,front:true} produce the same key
+  const stable = JSON.stringify(obj, Object.keys(obj).sort())
+  return crypto.createHash('md5').update(stable).digest('hex')
+}
 const getCached = (key) => {
   const hit = db.layoutCache.get(key)
   if (!hit) return null
@@ -67,9 +117,10 @@ const requireAuth = (req, res, next) => {
   next()
 }
 
-// Seed demo account
+// Seed demo account only if not already in db.json
 ;(() => {
   const id = 'demo-arjun-001'
+  if (db.users.has(id)) return
   db.users.set(id, { id, name: 'Arjun Sharma', email: 'demo@layout.ai',
     passwordHash: hashPw('password'), plan: 'pro', createdAt: new Date().toISOString() })
   const samples = [
@@ -80,6 +131,8 @@ const requireAuth = (req, res, next) => {
     { name: '35x45 East-facing',  tag: 'Duplex',  plot: { w: 35, h: 45 }, floors: 2, score: 109 },
   ]
   samples.forEach(s => { const did = uid(); db.designs.set(did, { id: did, userId: id, layout: null, createdAt: new Date().toISOString(), ...s }) })
+  saveDB()
+  console.log('Seeded demo account')
 })()
 
 // AUTH
@@ -93,6 +146,7 @@ app.post('/api/auth/register', (req, res) => {
   const id = uid()
   const user = { id, name: name.trim(), email: normalEmail, passwordHash: hashPw(password), plan: 'free', createdAt: new Date().toISOString() }
   db.users.set(id, user)
+  saveDB()
   return ok(res, { token: makeToken(id), user: { id, name: user.name, email: user.email, plan: user.plan } }, 201)
 })
 
@@ -120,9 +174,11 @@ app.get('/api/auth/me', requireAuth, (req, res) => {
 // LAYOUT
 function validateInput(body) {
   const { plotWidth, plotHeight, floors } = body || {}
-  if (!plotWidth || !plotHeight) return 'plotWidth and plotHeight are required'
-  if (plotWidth < 10 || plotWidth > 300) return 'plotWidth must be 10–300 ft'
-  if (plotHeight < 10 || plotHeight > 300) return 'plotHeight must be 10–300 ft'
+  if (plotWidth === undefined || plotHeight === undefined) return 'plotWidth and plotHeight are required'
+  if (typeof plotWidth  !== 'number') return 'plotWidth must be a number'
+  if (typeof plotHeight !== 'number') return 'plotHeight must be a number'
+  if (plotWidth  < 30 || plotWidth  > 100) return 'plotWidth must be 30–100 ft'
+  if (plotHeight < 30 || plotHeight > 100) return 'plotHeight must be 30–100 ft'
   if (!Array.isArray(floors) || floors.length === 0) return 'floors must be a non-empty array'
   if (floors.length > 4) return 'Maximum 4 floors supported'
   for (const f of floors) {
@@ -141,8 +197,8 @@ app.post('/api/layouts/generate', requireAuth, layoutLimiter, (req, res) => {
   if (cached) return ok(res, { ...cached, cached: true })
   try {
     const layout = generateHouseLayout({ plotWidth, plotHeight, stairPosition, openSides, floors })
-    const score  = scoreLayout(layout)
-    const result = { layout, score }
+    const scoreResult = scoreLayoutFull(layout)
+    const result = { layout, score: scoreResult.score, efficiency: scoreResult.efficiency }
     db.layoutCache.set(key, { result, ts: Date.now() })
     return ok(res, result)
   } catch (e) { return fail(res, 422, e.message) }
@@ -183,6 +239,7 @@ app.post('/api/designs', requireAuth, (req, res) => {
     plot: plot || {}, floors: typeof floors === 'number' ? floors : Array.isArray(floors) ? floors.length : 1,
     score: score || 0, layout: layout || null, createdAt: new Date().toISOString() }
   db.designs.set(id, design)
+  saveDB()
   return ok(res, { design }, 201)
 })
 
@@ -195,6 +252,7 @@ app.patch('/api/designs/:id', requireAuth, (req, res) => {
   }
   design.updatedAt = new Date().toISOString()
   db.designs.set(design.id, design)
+  saveDB()
   return ok(res, { design })
 })
 
@@ -203,11 +261,13 @@ app.delete('/api/designs/:id', requireAuth, (req, res) => {
   if (!design) return fail(res, 404, 'Design not found')
   if (design.userId !== req.userId) return fail(res, 403, 'Forbidden')
   db.designs.delete(req.params.id)
+  saveDB()
   return ok(res, { deleted: req.params.id })
 })
 
 app.get('/api/health', (_req, res) => ok(res, { status: 'ok', users: db.users.size, designs: db.designs.size, cached: db.layoutCache.size, uptime: Math.round(process.uptime()) + 's' }))
 
+app.use('/vendor/three', express.static(path.join(__dirname, 'node_modules', 'three')))
 app.use(express.static(path.join(__dirname, 'public')))
 app.get('/{*path}', (_req, res) => {
   const idx = path.join(__dirname, 'public', 'index.html')

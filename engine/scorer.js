@@ -1,83 +1,135 @@
 'use strict'
-/**
- * engine/scorer.js
- * Scores a House layout 0-200.
- */
+const SQUARISH_ROOMS = new Set(['Bedroom', 'Living', 'Dining', 'Bathroom'])
 
 function scoreLayout(house) {
   let score = 0
-  const { floors, totalArea, boundingWidth, boundingHeight, grid } = house
-  const plotArea = boundingWidth * boundingHeight
+  const { floors = [], grid } = house
+  const plotCols = grid ? grid.cols : 12
+  const plotRows = grid ? grid.rows : 20
+  let totalEfficiency = 0
 
-  // 1. Space efficiency (0-60)
-  const efficiency = Math.min(1, totalArea / plotArea)
-  score += Math.round(efficiency * 60)
+  for (const floor of floors) {
+    const uniqueCells = new Set()
+    for (const r of floor.rooms || []) {
+      if (r.name === 'Gate') continue
+      for (let ry = r.y; ry < r.y + r.h; ry++)
+        for (let rx = r.x; rx < r.x + r.w; rx++)
+          uniqueCells.add(ry * 1000 + rx)
+    }
+    totalEfficiency += (plotCols * plotRows) ? uniqueCells.size / (plotCols * plotRows) : 0
+  }
 
-  // 2. Room aspect ratio balance (0-40)
+  const efficiency = floors.length ? Math.min(1, totalEfficiency / floors.length) : 0
+  const efficiencyPct = Math.round(efficiency * 100)
+  score += Math.round(efficiency * 30)
+
   let penalty = 0
   for (const floor of floors) {
-    for (const room of floor.rooms) {
+    for (const room of floor.rooms || []) {
       if (room.name === 'Gate') continue
+      const key = room.name.startsWith('Bedroom') ? 'Bedroom' 
+                : room.name.startsWith('Bathroom') ? 'Bathroom' 
+                : room.name
+      if (!SQUARISH_ROOMS.has(key)) continue
       const ratio = Math.max(room.w, room.h) / Math.min(room.w, room.h)
       if (ratio > 4) penalty += 2
       else if (ratio > 3) penalty += 1
     }
   }
-  score += Math.max(0, 40 - penalty)
+  score += Math.max(0, 20 - penalty)
 
-  // 3. Bedroom count reward (0-30)
-  const totalBeds = floors.reduce((s, f) =>
-    s + f.rooms.filter(r => r.name.startsWith('Bedroom')).length, 0)
-  score += Math.min(30, totalBeds * 7)
+  // FIX #10: Bedroom scoring now scales based on requested bedrooms
+  const requestedBeds = floors.reduce((s, f) => {
+    const fd = f.requestedRooms || f.rooms || {}
+    return s + (typeof fd.bedroom === 'number' ? fd.bedroom : 0)
+  }, 0)
+  const totalBeds = floors.reduce((s, f) => 
+    s + (f.rooms || []).filter(r => r.name.startsWith('Bedroom')).length, 0
+  )
+  
+  if (requestedBeds > 0) {
+    // Award points based on % of requested bedrooms achieved
+    const ratio = Math.min(1, totalBeds / requestedBeds)
+    score += Math.round(ratio * 15)
+  } else {
+    // No bedrooms requested, award moderate score
+    score += Math.min(15, totalBeds * 4)
+  }
 
-  // 4. Privacy: bedrooms in back zone (0-30)
-  let privacyScore = 30
-  const gridRows = grid ? grid.rows : 20
+  let privacyScore = 15
   for (const floor of floors) {
-    for (const room of floor.rooms) {
+    const living = (floor.rooms || []).find(r => r.name === 'Living')
+    for (const room of floor.rooms || []) {
       if (!room.name.startsWith('Bedroom')) continue
-      const relY = room.y / gridRows
-      if (relY < 0.4) privacyScore -= 5
-      else if (relY < 0.6) privacyScore -= 2
+      // Penalize bedrooms that overlap with or are in front of living room
+      if (living && room.y < living.y + living.h) privacyScore -= 3
     }
   }
   score += Math.max(0, privacyScore)
 
-  // 5. Connectivity via doors (0-20)
   let connectivity = 0
   for (const floor of floors) {
     const doors = floor.doors || []
-    const connected = new Set()
-    for (const d of doors) { connected.add(d.between[0]); connected.add(d.between[1]) }
-    const names = new Set(floor.rooms.map(r => r.name))
-    if (names.has('Living')   && connected.has('Living'))   connectivity += 3
-    if (names.has('Kitchen')  && connected.has('Kitchen'))  connectivity += 3
-    if (names.has('Corridor') && connected.has('Corridor')) connectivity += 4
-    if (names.has('Bathroom') && connected.has('Bathroom')) connectivity += 3
-    const bedCount = [...names].filter(n => n.startsWith('Bedroom')).length
-    const connBeds = [...connected].filter(n => n.startsWith('Bedroom')).length
-    if (bedCount > 0) connectivity += Math.round((connBeds / bedCount) * 7)
+    const graph = {}
+    for (const r of floor.rooms || []) graph[r.name] = new Set()
+    for (const d of doors) {
+      if (!d.between) continue
+      const [a, b] = d.between
+      if (graph[a] && graph[b]) {
+        graph[a].add(b)
+        graph[b].add(a)
+      }
+    }
+    const start = graph['Living'] ? 'Living' : 'Stair'
+    if (!start || !graph[start]) continue
+    const visited = new Set([start])
+    const queue = [start]
+    while (queue.length) {
+      const node = queue.shift()
+      for (const nei of graph[node]) {
+        if (!visited.has(nei)) {
+          visited.add(nei)
+          queue.push(nei)
+        }
+      }
+    }
+    connectivity += (visited.size / (Object.keys(graph).length || 1)) * 10
   }
-  score += Math.min(20, connectivity)
+  score += Math.min(10, Math.round(connectivity / (floors.length || 1)))
 
-  // 6. Stair presence (0-10)
   if (floors.length > 1) {
-    const allHaveStair = floors.every(f => f.rooms.some(r => r.name === 'Stair'))
-    score += allHaveStair ? 10 : 5
+    score += floors.every(f => (f.rooms || []).some(r => r.name === 'Stair')) ? 5 : 2
   } else {
-    score += 10
+    score += 5
   }
 
-  // 7. Bathroom on each floor with bedrooms (0-10)
   let bathScore = 0
   for (const floor of floors) {
-    const hasBeds = floor.rooms.some(r => r.name.startsWith('Bedroom'))
-    const hasBath = floor.rooms.some(r => r.name === 'Bathroom')
-    if (hasBeds && hasBath) bathScore += Math.ceil(10 / floors.length)
+    if ((floor.rooms || []).some(r => r.name.startsWith('Bedroom')) 
+        && (floor.rooms || []).some(r => r.name.startsWith('Bathroom')))
+      bathScore += Math.ceil(5 / (floors.length || 1))
   }
-  score += Math.min(10, bathScore)
+  score += Math.min(5, bathScore)
 
-  return Math.min(200, Math.max(0, Math.round(score)))
+  let overlapPenalty = 0
+  for (const floor of floors) {
+    const r = floor.rooms || []
+    for (let i = 0; i < r.length; i++) {
+      for (let j = i + 1; j < r.length; j++) {
+        const a = r[i], b = r[j]
+        if (a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y)
+          overlapPenalty += 2
+      }
+    }
+  }
+  score -= overlapPenalty
+
+  return { score: Math.min(100, Math.max(0, Math.round(score))), efficiency: efficiencyPct }
 }
 
-module.exports = scoreLayout
+function scoreLayoutNumber(house) {
+  return scoreLayout(house).score
+}
+
+module.exports = scoreLayoutNumber
+module.exports.full = scoreLayout

@@ -1,50 +1,88 @@
-/**
- * index.js — Layout Engine public API
- *
- * Exports:
- *   generateHouseLayout(input)  →  House
- *   scoreLayout(house)          →  number [0–200]
- *   optimizeLayout(input)       →  Array<Result> top 3 distinct layouts
- */
-
 const calculateGrid  = require('./engine/grid')
 const generateFloor  = require('./engine/floorGenerator')
-const scoreLayout    = require('./engine/scorer')
+const _scorer        = require('./engine/scorer')
 
-// ─────────────────────────────────────────────────────────────────────────────
-// generateHouseLayout
-// ─────────────────────────────────────────────────────────────────────────────
+const scoreLayout     = _scorer
+const scoreLayoutFull = _scorer.full
 
-/**
- * Generates a single house layout from the given input.
- *
- * @param {HouseInput} input
- * @returns {House}
- */
+// SAFE CLONE
+const clone = (obj) => {
+  if (typeof structuredClone === 'function') return structuredClone(obj)
+  return JSON.parse(JSON.stringify(obj))
+}
+
+const STAIR_POSITIONS = ['left', 'right', 'center']
+
+// VALIDATION
+function validateInput(input) {
+  if (typeof input.plotWidth !== 'number' || input.plotWidth <= 0)
+    throw new Error('plotWidth must be positive')
+
+  if (typeof input.plotHeight !== 'number' || input.plotHeight <= 0)
+    throw new Error('plotHeight must be positive')
+
+  if (input.plotWidth < 30 || input.plotHeight < 30)
+    throw new Error('Plot size must be at least 30 ft')
+
+  if (!Array.isArray(input.floors) || input.floors.length === 0)
+    throw new Error('floors must be non-empty')
+
+  for (const f of input.floors) {
+    if (!f.name) throw new Error('Floor must have name')
+    if (typeof f.rooms !== 'object' || f.rooms === null)
+      throw new Error(`Invalid rooms in ${f.name}`)
+  }
+}
+
+// MAIN GENERATOR
 function generateHouseLayout(input) {
+  input = clone(input)
+  validateInput(input)
 
-  input = JSON.parse(JSON.stringify(input))
+  input.stairPosition = STAIR_POSITIONS.includes(input.stairPosition)
+    ? input.stairPosition
+    : 'right'
 
-  if (typeof input.plotWidth  !== 'number' || input.plotWidth  <= 0) throw new Error('plotWidth must be a positive number')
-  if (typeof input.plotHeight !== 'number' || input.plotHeight <= 0) throw new Error('plotHeight must be a positive number')
-  if (!Array.isArray(input.floors) || input.floors.length === 0)     throw new Error('floors must be a non-empty array')
+  input.openSides = {
+    front: false,
+    left: false,
+    right: false,
+    back: false,
+    ...(input.openSides || {})
+  }
 
-  input.stairPosition = input.stairPosition || 'right'
-  input.openSides = { front: false, left: false, right: false, back: false, ...(input.openSides || {}) }
+  const grid = calculateGrid(input.plotWidth, input.plotHeight)
 
-  const grid   = calculateGrid(input.plotWidth, input.plotHeight)
   const floors = []
-  let   prev   = null
+  let prev = null
 
-  for (const floorData of input.floors) {
-    if (!floorData.name)  throw new Error('Every floor must have a name')
-    if (!floorData.rooms) throw new Error(`Floor "${floorData.name}" must have a rooms object`)
-    const floor = generateFloor(grid, floorData, input.openSides, prev, input.stairPosition)
+  // ✅ FIX: floorIndex added
+  for (let i = 0; i < input.floors.length; i++) {
+    const floorData = input.floors[i]
+
+    const floor = generateFloor(
+      grid,
+      floorData,
+      input.openSides,
+      prev,
+      input.stairPosition,
+      i
+    )
+
+    if (!floor || !Array.isArray(floor.rooms)) {
+      throw new Error(`Invalid floor output: ${floorData.name}`)
+    }
+
     floors.push(floor)
     prev = floor
   }
 
-  const totalArea = floors.reduce((s, f) => s + f.rooms.reduce((rs, r) => rs + r.area, 0), 0)
+  // ✅ FIX: safe area calculation
+  const totalArea = floors.reduce((sum, f) => {
+    return sum + (f.rooms || []).reduce((rs, r) => {
+      return rs + (r.w && r.h ? r.w * r.h : 0)
+    }, 0)
+  }, 0)
 
   return {
     grid,
@@ -55,98 +93,49 @@ function generateHouseLayout(input) {
   }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// optimizeLayout
-// ─────────────────────────────────────────────────────────────────────────────
-
-const STAIR_POSITIONS = ['left', 'right', 'center']
-const BOOL            = [true, false]
-
-/**
- * Explores the configuration space and returns the top 3 DISTINCT layouts.
- *
- * "Distinct" means different spatial geometry — layouts that only differ
- * in openSides (which affects door placement but not room positions) are
- * deduplicated so the caller gets meaningfully different plans.
- *
- * Runs ~48 deterministic + 30 random configurations.
- *
- * @param {HouseInput} baseInput
- * @returns {Array<{ config: object, score: number, layout: House }>}
- */
-function optimizeLayout(baseInput) {
-
-  const results    = []
-  const seenGeoms  = new Set()   // deduplicate by room geometry fingerprint
-
-  function fingerprint(layout) {
-    return layout.floors.map(f =>
-      f.rooms
-        .filter(r => r.name !== 'Gate')   // gate position is trivial
-        .map(r => `${r.name}:${r.x},${r.y},${r.w},${r.h}`)
-        .join('|')
-    ).join('/')
-  }
-
-  function tryConfig(config) {
-    const input = JSON.parse(JSON.stringify(baseInput))
-    input.stairPosition = config.stairPosition
-    input.openSides     = { front: config.front, left: config.left, right: config.right, back: false }
-    input.floors.forEach(f => {
-      if (f.name !== 'Ground') f.rooms.balcony = config.balcony ? 1 : 0
-    })
-    try {
-      const layout = generateHouseLayout(input)
-      const fp     = fingerprint(layout)
-      if (seenGeoms.has(fp)) return   // skip geometrically identical layout
-      seenGeoms.add(fp)
-      const score = scoreLayout(layout)
-      results.push({ config, score, layout })
-    } catch {
-      // Invalid config — skip
-    }
-  }
-
-  // Deterministic grid
-  for (const stairPosition of STAIR_POSITIONS)
-    for (const front   of BOOL)
-      for (const right of BOOL)
-        for (const left of BOOL)
-          for (const balcony of BOOL)
-            tryConfig({ stairPosition, front, right, left, balcony })
-
-  // Random samples — occasionally finds good configs the grid misses
-  for (let i = 0; i < 30; i++) {
-    tryConfig({
-      stairPosition: STAIR_POSITIONS[Math.floor(Math.random() * STAIR_POSITIONS.length)],
-      front:   Math.random() > 0.5,
-      right:   Math.random() > 0.5,
-      left:    Math.random() > 0.5,
-      balcony: Math.random() > 0.5
-    })
-  }
-
-  results.sort((a, b) => b.score - a.score)
-
-  return results.slice(0, 3)
+// ✅ FIX: strong fingerprint
+function fingerprint(layout) {
+  return layout.floors.map((f) =>
+    f.rooms
+      .filter(r => r.name !== 'Gate')
+      .map(r => `${r.name}:${r.x},${r.y},${r.w},${r.h}`)
+      .sort()
+      .join('|')
+  ).join('||')
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
+// OPTIMIZER
+function optimizeLayout(baseInput) {
+  const results = []
+  const seen = new Set()
 
-module.exports = { generateHouseLayout, scoreLayout, optimizeLayout }
+  const configs = [
+    { stairPosition: 'left' },
+    { stairPosition: 'right' },
+    { stairPosition: 'center' }
+  ]
 
-/**
- * @typedef {Object} HouseInput
- * @property {number}       plotWidth
- * @property {number}       plotHeight
- * @property {FloorInput[]} floors
- * @property {string}       [stairPosition]  "left" | "right" | "center"
- * @property {object}       [openSides]
- *
- * @typedef {Object} House
- * @property {import('./engine/grid').Grid}              grid
- * @property {import('./engine/floorGenerator').Floor[]} floors
- * @property {number}  totalArea
- * @property {number}  boundingWidth
- * @property {number}  boundingHeight
- */
+  for (const config of configs) {
+    const input = clone(baseInput)
+    Object.assign(input, config)
+
+    const layout = generateHouseLayout(input)
+    const key = fingerprint(layout)
+
+    if (seen.has(key)) continue
+    seen.add(key)
+
+    const score = scoreLayout(layout)
+
+    results.push({ layout, score, config })
+  }
+
+  return results.sort((a, b) => b.score - a.score).slice(0, 3)
+}
+
+module.exports = {
+  generateHouseLayout,
+  scoreLayout,
+  scoreLayoutFull,
+  optimizeLayout
+}

@@ -1,59 +1,48 @@
 /**
  * engine/grid.js
  *
- * Converts real-world plot dimensions into a discrete cell grid.
- *
- * Design decisions:
- *   - Cell size is derived from the SHORTER axis so neither dimension
- *     ever gets fewer than TARGET_CELLS resolution.
- *   - frontSetback is exposed as a grid property so every module can
- *     read it without re-computing it.
- *   - usableRows = rows - frontSetback: the rows actually available
- *     for floor layout (parking lives in the setback).
+ * REAL-WORLD RULES:
+ *  - Plot capped at 100 x 100 ft
+ *  - Wall thickness = 0.5 ft exterior walls on all sides
+ *  - cellSize = 1 ft always (every grid cell = 1 ft x 1 ft)
+ *  - cols / rows = net interior cells after boundary walls subtracted
+ *  - frontSetback = parking / approach zone rows
  */
 
-const TARGET_CELLS = 12
+const MAX_PLOT = 100     // ft hard cap
+const WALL     = 0.5     // ft exterior wall thickness
 
-/**
- * @param {number} plotWidth
- * @param {number} plotHeight
- * @returns {Grid}
- */
-function calculateGrid(plotWidth, plotHeight) {
+function calculateGrid(plotWidthRaw, plotHeightRaw) {
+  const plotWidth  = Math.min(Math.max(plotWidthRaw,  30), MAX_PLOT)
+  const plotHeight = Math.min(Math.max(plotHeightRaw, 30), MAX_PLOT)
 
-  const cellSize = Math.floor(
-    Math.min(plotWidth / TARGET_CELLS, plotHeight / TARGET_CELLS)
-  )
+  // 1 cell = 1 ft for full precision
+  const cellSize = 1
 
-  if (cellSize < 1) {
-    throw new Error(
-      `Plot dimensions ${plotWidth}×${plotHeight} are too small. ` +
-      `Minimum plot size is ${TARGET_CELLS} units on the short axis.`
-    )
+  // Subtract outer walls: 2 x 0.5 ft = 1 ft per axis
+  const cols = Math.max(8,  Math.floor(plotWidth  - 2 * WALL))
+  const rows = Math.max(10, Math.floor(plotHeight - 2 * WALL))
+
+  // FIX #18: Validate non-zero dimensions to prevent NaN in scorer
+  if (cols <= 0 || rows <= 0) {
+    throw new Error('Invalid grid dimensions: plot too small')
   }
 
-  const cols = Math.floor(plotWidth  / cellSize)
-  const rows = Math.floor(plotHeight / cellSize)
-
-  // Front setback: where parking/gate live on the ground floor.
-  // Capped at 25% of total depth so it never eats the whole floor.
   const frontSetback = Math.min(
-    Math.max(2, Math.floor(rows * 0.15)),
-    Math.floor(rows * 0.25)
+    Math.max(2, Math.floor(rows * 0.13)),
+    Math.floor(rows * 0.20)
   )
 
-  const usableRows = rows - frontSetback
-
-  return { cellSize, cols, rows, frontSetback, usableRows }
+  return {
+    cellSize,
+    cols,
+    rows,
+    frontSetback,
+    usableRows:    rows - frontSetback,
+    wallThickness: WALL,
+    plotWidth,
+    plotHeight
+  }
 }
 
 module.exports = calculateGrid
-
-/**
- * @typedef {Object} Grid
- * @property {number} cellSize      - Real units per cell
- * @property {number} cols          - Total grid columns
- * @property {number} rows          - Total grid rows
- * @property {number} frontSetback  - Rows reserved for parking/gate (ground only)
- * @property {number} usableRows    - rows - frontSetback
- */
